@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <!-- SEO Meta Tags -->
+  <title>{{ post.title }} | placeholder.dev</title>
+  <meta name="description" content="{{ post.description }}">
+  <meta name="author" content="{{ post.author }}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  
+  <!-- Open Graph meta tags (Social Media) -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ post.title }}">
+  <meta property="og:description" content="{{ post.description }}">
+  <meta property="og:url" content="{{ post.url }}">
+  {% if post.image %}<meta property="og:image" content="{{ post.image }}">{% endif %}
+  <meta property="og:site_name" content="placeholder.dev">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ post.title }}">
+  <meta name="twitter:description" content="{{ post.description }}">
+  {% if post.image %}<meta name="twitter:image" content="{{ post.image }}">{% endif %}
+  
+  <!-- Additional Meta -->
+  {% if post.published_date %}<meta property="article:published_time" content="{{ post.published_date }}">{% endif %}
+  <meta property="article:author" content="{{ post.author }}">
+  <link rel="canonical" href="{{ post.url }}">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/main_page.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/post_template.css') }}">
+</head>
+<body>
+  <header>
+    <div class="nav-bar container">
+      <h1 class="logo" style="font-weight: bold; cursor: pointer;" onclick="navigateToHome()">placeholder.dev</h1>
+      <nav>
+        <a href="/news" class="nav-btn">News</a>
+        <a href="/articles" class="nav-btn">Articles</a>
+        <a href="/projects" class="nav-btn">Projects</a>
+        <a href="/contacts" class="nav-btn">Contacts</a>
+        <a href="/about-me" class="nav-btn">About Me</a>
+        <a href="/auth" id="auth-btn" class="nav-btn auth-btn">Authorization</a>
+      </nav>
+    </div>
+  </header>
+  <div id="report-container" class="report-container">
+    <div class="report-overlay">
+      <div class="report-content">
+        <form class="report-form">
+          <div class="report-center"><p>Select reason:</p></div>
+          <div class="report-body">
+            <div class="report-left">
+              <label><input type="checkbox" name="reason" value="spam"><span class="report-checkmark"></span> Spam</label>
+              <label><input type="checkbox" name="reason" value="offen-lang"><span class="report-checkmark"></span> Offensive language</label>
+              <label><input type="checkbox" name="reason" value="viol-guide"><span class="report-checkmark"></span> Violates Community Guidelines</label>
+              <label><input type="checkbox" name="reason" value="harrasment"><span class="report-checkmark"></span> Harassment and Bullying</label>
+              <label><input type="checkbox" name="reason" value="fake"><span class="report-checkmark"></span> False Information</label>
+              <label><input type="checkbox" name="reason" value="personal-data"><span class="report-checkmark"></span> Personal Data Exposure</label>
+              <label><input type="checkbox" name="reason" value="other"><span class="report-checkmark"></span> Other</label>
+            </div>
+            <div class="report-other-input">
+              <p>Specify reason <span style="color: red">*</span></p>
+              <input type="text" id="other-reason">
+            </div>
+            <div class="report-right">
+              <button type="button" onclick="closeReport()">Cancel</button>
+              <button type="submit">Send</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <main class="container">
+    <h2 id="title" class="posts-title pulse">Title</h2>
+    <div id="post-container">
+    </div>
+      <hr class="section-separator">
+      <h3 class="comments-title pulse">Comments</h3>
+
+    <section class="comment-section" id="comments-container">
+      <!-- Comments will be rendered here -->
+
+      <div class="comment-input-area">
+        <div id="replying-to" class="replying-to hidden"></div>
+        <div id="editing-indicator" class="comment-info hidden"></div>
+        <textarea class="comment-textarea" id="comment-textarea" placeholder="translated translated translated..." aria-label="translated"></textarea>
+        <button class="comment-submit" id="comment-submit">translated</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <ul>
+        <li class="footer-links">
+          <a href="/terms">Terms of Use</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/data-security">Security Policy</a>
+        </li>
+      </ul>
+      <div class="copyright">
+        &copy; 2025 placeholder.dev
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.api = {{ api | tojson }};
+    console.log(window.api);
+  </script>
+  <script src="{{ url_for('static', filename='main/post_template.js') }}"></script>
+  <script src="{{ url_for('static', filename='main/content.js') }}"></script>
+</body>
+</html>
+
+

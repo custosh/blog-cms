@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>placeholder.dev</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/main_page.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/post_template.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='editor/css/preview.css') }}">
+</head>
+<body>
+  <div class="loading">
+    <p class="loadingText">Loading<span class="loadingDot" id="dot1">.</span><span class="loadingDot" id="dot2">.</span><span class="loadingDot" id="dot3">.</span>
+    </p>
+  </div>
+  <div id="pageContainer">
+    <header>
+      <div class="nav-bar container">
+        <h1 class="logo" style="font-weight: bold; cursor: pointer;" onclick="navigateToHome()">placeholder.dev</h1>
+        <nav>
+          <a href="/news" class="nav-btn">News</a>
+          <a href="/articles" class="nav-btn">Articles</a>
+          <a href="/projects" class="nav-btn">Projects</a>
+          <a href="/contacts" class="nav-btn">Contacts</a>
+          <a href="/about-me" class="nav-btn">About Me</a>
+          <a href="/auth" id="auth-btn" class="nav-btn auth-btn">Authorization</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <h2 id="title" class="posts-title pulse left">Title</h2>
+      <div id="post-container">
+        <div id="comment" style="padding: 20px; background: #f5f5f5;">
+          translated translated translated translated translated
+        </div>
+        <hr class="section-separator">
+        <h3 class="comments-title pulse">Comments</h3>
+      <section class="comment-section" id="comments-container">
+
+        <div class="comment-input-area">
+          <div id="replying-to" class="replying-to hidden"></div>
+          <div id="editing-indicator" class="comment-info hidden"></div>
+          <textarea class="comment-textarea" id="comment-textarea" placeholder="translated translated translated..." aria-label="translated"></textarea>
+          <button class="comment-submit" id="comment-submit">translated</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <ul>
+          <li class="footer-links">
+            <a href="/terms">Terms of Use</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/data-security">Security Policy</a>
+          </li>
+        </ul>
+        <div class="copyright">
+          &copy; 2025 placeholder.dev
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    window.api = {{ api | tojson }};
+    console.log(window.api);
+  </script>
+    <script src="{{ url_for('static', filename='editor/js/preview.js') }}"></script>
+</body>
+</html>
+

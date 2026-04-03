@@ -1,0 +1,300 @@
+<div class="requests-page">
+  <h1 class="page-title">Requests & Reports</h1>
+  <p class="page-subtitle">Review user reports and moderate content</p>
+
+  <!-- Statistics Summary -->
+  <div class="dashboard-page__cards">
+    <div class="dashboard-page__card">
+      <h3>Total Reports</h3>
+      <p class="stat-number" id="total-reports">Failed</p>
+      <p class="stat-sub">This month</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Approved</h3>
+      <p class="stat-number success" id="approved-reports">Failed</p>
+      <p class="stat-sub"></p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Rejected</h3>
+      <p class="stat-number danger" id="rejected-reports">Failed</p>
+      <p class="stat-sub"></p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Pending</h3>
+      <p class="stat-number warning" id="pending-reports">Failed</p>
+      <p class="stat-sub"></p>
+    </div>
+  </div>
+
+  <!-- Filters Toolbar -->
+  <div class="toolbar">
+    <select class="filter-select" id="filter-source">
+      <option value="">All Requests</option>
+      <option value="user">User Reports</option>
+      <option value="admin">Admin Requests</option>
+    </select>
+    <select class="filter-select" id="filter-type">
+      <option value="">All types</option>
+      <option value="spam">Spam</option>
+      <option value="offensive">Offensive Content</option>
+      <option value="harassment">Harassment</option>
+      <option value="misinformation">Misinformation</option>
+      <option value="ban">Ban Request</option>
+      <option value="mute">Mute Request</option>
+      <option value="delete">Delete Request</option>
+      <option value="modify">Modify Request</option>
+      <option value="other">Other</option>
+    </select>
+    <select class="filter-select" id="filter-status">
+      <option value="">All status</option>
+      <option value="pending" selected>Pending</option>
+      <option value="approved">Approved</option>
+      <option value="rejected">Rejected</option>
+    </select>
+    <select class="filter-select" id="sort-by">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+      <option value="priority">By Priority</option>
+    </select>
+    <input class="search-input" id="search-reports" placeholder="Search reports..." />
+    <button class="btn btn-primary" id="createRequestBtn" onclick="openCreateRequestModal()">
+      <span>+</span> Create Admin Request
+    </button>
+  </div>
+
+  <!-- Most Reported Users -->
+  <div class="reported-section">
+    <h2 class="section-title">Most Reported Users</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Reports</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Populated by JS -->
+           <tr>
+            <td colspan="4" style="text-align: center; color: #ff6b6b;">Failed to load</td>
+           </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Common Report Reasons -->
+  <div class="reasons-section">
+    <h2 class="section-title">Common Report Reasons</h2>
+    <div class="reasons-grid">
+      <div class="reason-card">
+        <div class="reason-icon"></div>
+        <div class="reason-content">
+          <div class="reason-label">Failed to load</div>
+          <div class="reason-count"></div>
+        </div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon"></div>
+        <div class="reason-content">
+          <div class="reason-label">Failed to load</div>
+          <div class="reason-count"></div>
+        </div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon"></div>
+        <div class="reason-content">
+          <div class="reason-label">Failed to load</div>
+          <div class="reason-count"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pending Requests List with Sidebar -->
+  <div class="requests-container">
+    <div class="requests-main">
+      <h2 class="section-title">Pending Requests</h2>
+      <div class="requests-list" id="requestList">
+        <!-- Populated by JS -->
+            <h2 style="text-align: center; color: #ff6b6b;">Failed to load</td>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="request-sidebar" id="requestSidebar">
+      <div class="sidebar-header">
+        <h3>Request Details</h3>
+        <button class="sidebar-close" onclick="closeRequestSidebar()">&times;</button>
+      </div>
+      <div class="sidebar-body" id="sidebarBody">
+        <div class="sidebar-empty">
+          <p>Select a request to view details</p>
+        </div>
+      </div>
+      <div class="sidebar-footer" id="sidebarFooter" style="display: none;">
+        <button class="btn btn-approve" id="sidebarApproveBtn" onclick="approveCurrentRequest()" disabled>
+          <span class="btn-icon">✓</span>
+          Approve
+        </button>
+        <button class="btn btn-reject" id="sidebarRejectBtn" onclick="rejectCurrentRequest()" disabled>
+          <span class="btn-icon">✗</span>
+          Reject
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Admin Request Modal -->
+  <div class="modal" id="createRequestModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create Admin Request</h3>
+        <button class="modal-close" onclick="closeCreateRequestModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="createRequestForm">
+          <div class="form-group">
+            <label for="requestType">Request Type *</label>
+            <select class="form-control" id="requestType" required>
+              <option value="">Select type...</option>
+              <option value="ban">Ban User</option>
+              <option value="mute">Mute User</option>
+              <option value="delete_content">Delete Content</option>
+              <option value="modify_content">Modify Content</option>
+              <option value="role_change">Role Change</option>
+              <option value="feature_request">Feature Request</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="requestPriority">Priority Level *</label>
+            <select class="form-control" id="requestPriority" required>
+              <option value="low">Low - Can wait</option>
+              <option value="medium" selected>Medium - Normal</option>
+              <option value="high">High - Important</option>
+              <option value="critical">Critical - Urgent</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="requestTitle">Request Title *</label>
+            <input type="text" class="form-control" id="requestTitle" placeholder="Brief description..." required />
+          </div>
+          <div class="form-group">
+            <label for="requestTarget">Target (User/Content ID)</label>
+            <input type="text" class="form-control" id="requestTarget" placeholder="username or post/comment ID" />
+          </div>
+          <div class="form-group">
+            <label for="requestReason">Detailed Reason *</label>
+            <textarea class="form-control" id="requestReason" rows="4" placeholder="Explain why this request is needed..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="requestEvidence">Evidence/Links (optional)</label>
+            <textarea class="form-control" id="requestEvidence" rows="2" placeholder="URLs, references, or additional context..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeCreateRequestModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitAdminRequest()">Create Request</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Request Details Modal -->
+<div class="modal" id="request-details-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Request Details</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="details-grid">
+        <div class="detail-section">
+          <h4>Report Information</h4>
+          <div class="detail-item">
+            <span class="detail-label">Report ID:</span>
+            <span class="detail-value" id="detail-report-id">Failed</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Type:</span>
+            <span class="detail-value" id="detail-report-type">Failed</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Priority:</span>
+            <span class="detail-value" id="detail-report-priority">Failed</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Status:</span>
+            <span class="detail-value" id="detail-report-status">Failed</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Created:</span>
+            <span class="detail-value" id="detail-report-created">Failed</span>
+          </div>
+        </div>
+        
+        <div class="detail-section">
+          <h4>Reporter Information</h4>
+          <div class="detail-item">
+            <span class="detail-label">Username:</span>
+            <span class="detail-value" id="detail-reporter-username">Failed</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Email:</span>
+            <span class="detail-value" id="detail-reporter-email">Failed</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Reports Filed:</span>
+            <span class="detail-value" id="detail-reporter-total">Failed</span>
+          </div>
+        </div>
+        
+        <div class="detail-section full-width">
+          <h4>Reported Content</h4>
+          <div class="content-preview" id="detail-content-preview">
+            Loading...
+          </div>
+        </div>
+        
+        <div class="detail-section full-width">
+          <h4>Report Reason</h4>
+          <p id="detail-report-reason">Failed</p>
+        </div>
+        
+        <div class="detail-section full-width">
+          <h4>Moderator Notes</h4>
+          <textarea id="moderator-notes" rows="4" placeholder="Add notes about this report..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Close</button>
+      <button class="btn btn-danger" id="modal-reject-btn">Reject Report</button>
+      <button class="btn btn-success" id="modal-approve-btn">Approve & Take Action</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal" id="action-confirm-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="confirm-title">Confirm Action</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message">Are you sure you want to perform this action?</p>
+      <div class="action-options" id="action-options-container">
+        <!-- Dynamic action options -->
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="confirm-action-btn">Confirm</button>
+    </div>
+  </div>
+</div>

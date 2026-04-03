@@ -1,0 +1,346 @@
+<div class="admins-page">
+  <h1 class="page-title">Admin Management</h1>
+  <p class="page-subtitle">Manage administrators and their permissions</p>
+
+  <!-- Stats Cards -->
+  <div class="dashboard-page__cards">
+    <div class="dashboard-page__card">
+      <h3>Total Admins</h3>
+      <p class="stat-number" id="total-admins">Failed</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Active</h3>
+      <p class="stat-number success" id="active-admins">Failed</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Super Admins</h3>
+      <p class="stat-number" id="super-admins">Failed</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>2FA Enabled</h3>
+      <p class="stat-number" id="twofa-admins">Failed</p>
+      <p class="stat-sub"></p>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button class="btn btn-primary" id="create-admin-btn">
+      <span class="btn-icon">+</span>
+      Grant Admin Access
+    </button>
+    <input class="search-input" id="admin-search" placeholder="Search admin..." />
+    <select class="filter-select" id="filter-admin-role">
+      <option value="">All roles</option>
+      <option value="2">Content Manager</option>
+      <option value="3">Editor</option>
+      <option value="4">Moderator</option>
+      <option value="5">Administrator</option>
+      <option value="98">API User</option>
+      <option value="99">Super Admin</option>
+    </select>
+    <select class="filter-select" id="filter-admin-status">
+      <option value="">All status</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+  </div>
+
+  <!-- Admin Users Table -->
+  <div class="table-container">
+    <table class="admins-table">
+      <thead>
+        <tr>
+          <th><input type="checkbox" id="select-all-admins"></th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Last Login</th>
+          <th>2FA</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="admins-tbody">
+        <!-- Populated by JS -->
+        <tr>
+          <td colspan="9" style="text-align: center; color: #ff6b6b;">Failed to load data</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Admin Context Menu -->
+  <div class="context-menu" id="admin-context-menu">
+    <div class="context-menu-item" data-action="view">
+      View Details
+    </div>
+    <div class="context-menu-item" data-action="edit-permissions">
+      Edit Permissions
+    </div>
+    <div class="context-menu-item" data-action="change-role">
+      Change Role
+    </div>
+    <hr class="context-menu-divider">
+    <div class="context-menu-item" data-action="2fa-status">
+      2FA Status
+    </div>
+    <div class="context-menu-item" data-action="last-login">
+      Last Login Info
+    </div>
+    <hr class="context-menu-divider">
+    <div class="context-menu-item" data-action="deactivate">
+      Deactivate
+    </div>
+    <div class="context-menu-item danger" data-action="remove">
+      Remove Access
+    </div>
+  </div>
+
+  <!-- Roles & Permissions Section -->
+  <h2 class="section-title">Roles & Permissions</h2>
+  <div class="role-grid">
+    <!-- <div class="role-card">
+      <div class="role-header">
+        <h4>Content Manager</h4>
+        <span class="badge">Role 2</span>
+      </div>
+      <ul class="permissions-list">
+        <li class="perm-allowed">✓ View posts</li>
+        <li class="perm-allowed">✓ Create posts</li>
+        <li class="perm-denied">✗ Edit other's posts</li>
+        <li class="perm-denied">✗ Delete posts</li>
+        <li class="perm-denied">✗ User management</li>
+      </ul>
+      <button class="btn btn-small btn-secondary" data-role="2">Edit Permissions</button>
+    </div>
+    
+    <div class="role-card">
+      <div class="role-header">
+        <h4>Editor</h4>
+        <span class="badge">Role 3</span>
+      </div>
+      <ul class="permissions-list">
+        <li class="perm-allowed">✓ View posts</li>
+        <li class="perm-allowed">✓ Create posts</li>
+        <li class="perm-allowed">✓ Edit any post</li>
+        <li class="perm-allowed">✓ Manage comments</li>
+        <li class="perm-allowed">✓ Manage categories</li>
+      </ul>
+      <button class="btn btn-small btn-secondary" data-role="3">Edit Permissions</button>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <h4>Moderator</h4>
+        <span class="badge">Role 4</span>
+      </div>
+      <ul class="permissions-list">
+        <li class="perm-allowed">✓ View posts</li>
+        <li class="perm-allowed">✓ Ban/mute users</li>
+        <li class="perm-allowed">✓ View audit logs</li>
+        <li class="perm-allowed">✓ Review reports</li>
+        <li class="perm-allowed">✓ Manage moderators</li>
+      </ul>
+      <button class="btn btn-small btn-secondary" data-role="4">Edit Permissions</button>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <h4>Administrator</h4>
+        <span class="badge">Role 5</span>
+      </div>
+      <ul class="permissions-list">
+        <li class="perm-allowed">✓ Manage users</li>
+        <li class="perm-allowed">✓ Manage content</li>
+        <li class="perm-allowed">✓ System overview</li>
+        <li class="perm-allowed">✓ Moderation</li>
+        <li class="perm-denied">✗ System settings</li>
+      </ul>
+      <button class="btn btn-small btn-secondary" data-role="5">Edit Permissions</button>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <h4>API User</h4>
+        <span class="badge">Role 98</span>
+      </div>
+      <ul class="permissions-list">
+        <li class="perm-allowed">✓ API access only</li>
+        <li class="perm-allowed">✓ Create/edit/delete posts</li>
+        <li class="perm-allowed">✓ Moderation actions</li>
+        <li class="perm-denied">✗ Interactive access</li>
+        <li class="perm-denied">✗ Admin panel UI</li>
+      </ul>
+      <button class="btn btn-small btn-secondary" data-role="98">Edit Permissions</button>
+    </div>
+
+    <div class="role-card highlighted">
+      <div class="role-header">
+        <h4>Super Admin</h4>
+        <span class="badge role-superadmin">Role 99</span>
+      </div>
+      <ul class="permissions-list">
+        <li class="perm-allowed">✓ Full system access</li>
+        <li class="perm-allowed">✓ Settings & backups</li>
+        <li class="perm-allowed">✓ Role management</li>
+        <li class="perm-allowed">✓ System configuration</li>
+        <li class="perm-allowed">✓ All operations</li>
+      </ul>
+      <button class="btn btn-small btn-secondary" data-role="99">Edit Permissions</button> -->
+      <div class="no-roles">
+        <h2 style="text-align: center; color: #ff6b6b;">Failed to load</td>
+    </div>
+  </div>
+
+  <!-- Create Role Button -->
+  <div class="create-role-section">
+    <button class="btn btn-secondary" id="create-role-btn">
+      <span class="btn-icon">+</span>
+      Create Custom Role
+    </button>
+  </div>
+</div>
+
+<!-- Create/Edit Admin Modal -->
+<div class="modal" id="admin-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="admin-modal-title">Grant Admin Access</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Select User:</label>
+        <select id="admin-user-select" placeholder="Choose a user...">
+          <option value="">-- Select a user --</option>
+        </select>
+        <small class="form-hint">Only active users are shown</small>
+      </div>
+      <div class="form-group">
+        <label>Role:</label>
+        <select id="admin-role">
+          <option value="">-- Select a role --</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="save-admin-btn">Grant Access</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Permissions Modal -->
+<div class="modal" id="permissions-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Edit Permissions: <span id="permissions-role-name">Failed</span></h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="permissions-editor">
+        <div class="permission-category">
+          <h4>Content Management</h4>
+          <label class="checkbox-label">
+            <input type="checkbox" name="perm" value="posts.view" checked>
+            <span>View posts</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="perm" value="posts.create" checked>
+            <span>Create posts</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="perm" value="posts.edit">
+            <span>Edit any post</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="perm" value="posts.delete">
+            <span>Delete posts</span>
+          </label>
+        </div>
+        
+        <div class="permission-category">
+          <h4>User Management</h4>
+          <label class="checkbox-label">
+            <input type="checkbox" name="perm" value="users.view">
+            <span>View users</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="perm" value="users.ban">
+            <span>Ban/Unban users</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="perm" value="users.mute">
+            <span>Mute users</span>
+          </label>
+        </div>
+        
+        <div class="permission-category">
+          <h4>System</h4>
+          <label class="checkbox-label">
+            <input type="checkbox" name="perm" value="audit.view">
+            <span>View audit logs</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="perm" value="settings.edit">
+            <span>Edit settings</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="save-permissions-btn">Save Permissions</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Details Modal -->
+<div class="modal" id="admin-details-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Admin Details</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Username:</span>
+          <span class="detail-value" id="detail-username">Failed</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Email:</span>
+          <span class="detail-value" id="detail-email">Failed</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Role:</span>
+          <span class="detail-value" id="detail-role">Failed</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Status:</span>
+          <span class="detail-value" id="detail-status">Failed</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Created:</span>
+          <span class="detail-value" id="detail-created">Failed</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Last Login:</span>
+          <span class="detail-value" id="detail-last-login">Failed</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">2FA Status:</span>
+          <span class="detail-value" id="detail-2fa">Failed</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Login IP:</span>
+          <span class="detail-value" id="detail-ip">Failed</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Close</button>
+    </div>
+  </div>
+</div>

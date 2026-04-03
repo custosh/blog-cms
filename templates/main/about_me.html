@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>placeholder.dev</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/main_page.css') }}">
+</head>
+<body>
+  <header>
+    <div class="nav-bar container">
+      <h1 class="logo" style="font-weight: bold; cursor: pointer;" onclick="navigateToHome()">placeholder.dev</h1>
+      <nav>
+        <a href="/news" class="nav-btn">News</a>
+        <a href="/articles" class="nav-btn">Articles</a>
+        <a href="/projects" class="nav-btn">Projects</a>
+        <a href="/contacts" class="nav-btn">Contacts</a>
+        <a href="/about-me" class="nav-btn">About Me</a>
+        <a href="/auth" id="auth-btn" class="nav-btn auth-btn">Authorization</a>
+      </nav>
+    </div>
+    <div class="dev-version">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1rem" height="1rem" fill="white" viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10
+          10-4.48 10-10S17.52 2 12 2zm0 15h-1v-6h2v6h-1zm0-8h-1V7h2v2h-1z"/>
+      </svg>
+      <p> This site is still in development</p>
+
+    </div>
+  </header>
+  
+    <main class="container">
+      <section class="hero">
+        <h1>placeholder.dev</h1>
+        <p>About Me</p>
+      </section>
+
+      <p>I'm <span class="pulse">Project</span>, a self-taught developer who values depth over speed, clarity over complexity, and independence over convention. My work is shaped by a strong desire to fully understand the tools I use — not just how to apply them, but how they behave at the lowest level. This mindset pushes me to build everything I can from scratch, without depending on platforms I can’t fully inspect or control.</p>
+      <p> </p>
+      <p>I primarily work with Python, focusing on backend systems, APIs, and custom infrastructure. My development environment is usually minimal, my stack deliberately chosen, and my code guided by logic and necessity rather than trends. I enjoy shaping systems that are not just functional but explainable, testable, and extensible.</p>
+      <p> </p>
+      <p>This site is a reflection of that process. It contains a mix of structured content and raw experimentation — things I build to learn, to challenge myself, or simply to prove that something is possible. Not everything here is polished, but everything represents progress: a solved problem, a failed attempt, or a better understanding of how to approach the next challenge.</p>
+      <p> </p>
+      <p>I don’t aim to teach or follow. I build in public to document the journey, to stay honest about my progress, and to leave behind a traceable path of ideas that evolved into systems.</p>
+    </main>
+
+  <footer>
+    <div class="footer-container">
+      <ul>
+        <li class="footer-links">
+          <a href="/terms">Terms of Use</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/data-security">Security Policy</a>
+        </li>
+      </ul>
+      <div class="copyright">
+        &copy; 2025 placeholder.dev
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.api = {{ api | tojson }};
+    console.log(window.api);
+  </script>
+  <script src="{{ url_for('static', filename='main/template.js') }}"></script>
+</body>
+</html>
+

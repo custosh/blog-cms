@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket Client</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #000000;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        .info-container {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .com-code {
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+        .com-pre {
+            background-color: #eee;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 30px 0;
+        }
+        .container {
+            background-color: #1e1e2f;
+            border-radius: 8px;
+            border: 1px solid #3a3a55;
+            overflow: auto;
+            padding: 0;
+            margin: 20px auto;
+            width: 100%;
+            max-width: 900px;
+            font-family: Consolas, monospace;
+            color: #e6e6f0;
+            box-sizing: border-box;
+        }
+        .container > div:first-child {
+            background-color: #2a2a40;
+            color: #a0a0b2;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: bold;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            transform: scaleY(1);
+        }
+        .container-button {
+            background-color: #3d3d5c;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            display: inline;
+            margin-left: 90%;
+            transform: scaleY(1);
+        }
+        .container-button:hover {
+            background-color: #5a5a7a;
+        }
+        .container-code {
+            display: block;
+            white-space: pre;
+            padding: 16px;
+            font-size: 14px;
+            color: #e6e6f0;
+            background-color: transparent;
+        }
+        .github-button {
+            background-color: #24292f;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+        .github-button:hover {
+            background-color: #333;
+        }
+    </style>
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {});
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Project: <strong>WebSocket Secure Client - Remote Commands Execution</strong></h1>
+
+    <p>This is an <strong>asynchronous Python client</strong> designed to securely connect to a WebSocket server, verify its executable integrity, detect debugging environments, and execute remote commands securely over an encrypted connection.</p>
+
+    <h2>Key Features:</h2>
+    <ul>
+        <li><strong>Secure WebSocket Communication</strong><br>
+            The client connects securely to a WebSocket server, using encrypted communication for data transmission.</li>
+        <li><strong>Debugger Detection</strong><br>
+            The client checks for the presence of a debugger using <code>sys.gettrace()</code> to ensure secure execution.</li>
+        <li><strong>Executable Integrity Check</strong><br>
+            The SHA-256 hash of the executable is validated against an API to ensure its integrity.</li>
+        <li><strong>Remote Command Execution</strong><br>
+            The client listens for commands from the server and executes them locally, returning the results back via the WebSocket.</li>
+    </ul>
+
+    <h2>Technologies Used:</h2>
+    <ul>
+        <li><strong>Python</strong> as the primary backend language</li>
+        <li><strong>WebSocket</strong> for real-time, encrypted communication</li>
+        <li><strong>SHA‑256</strong> for executable integrity verification</li>
+        <li><strong>Base64</strong> encoding/decoding for secure URL management</li>
+        <li><strong>Asyncio</strong> and <strong>Aiohttp</strong> for asynchronous operations</li>
+    </ul>
+
+    <h2>How to Use:</h2>
+    <ol>
+        <li><strong>Install dependencies</strong>:
+            <pre class="container"><div>cmd<button class="container-button" onclick="copyToClipboard('pip install websockets aiohttp psutil')">Copy</button></div><code class="container-code">pip install websockets aiohttp psutil</code></pre>
+        </li>
+        <li><strong>Run the client</strong>:
+            <pre class="container"><div>cmd<button class="container-button" onclick="copyToClipboard('python client.py')">Copy</button></div><code class="container-code">python client.py</code></pre>
+            The client will attempt to connect to the encrypted WebSocket server.
+        </li>
+        <li><strong>Verify Server URL</strong><br>
+            The WebSocket URL is encrypted and decoded at runtime using Base64. You can find it below:
+            <pre class="container"><div>text<button class="container-button" onclick="copyToClipboard('d3NzOi8vd3MuY3VzdG9zaC5wcC51YQ==')">Copy</button></div><code class="container-code">d3NzOi8vd3MuY3VzdG9zaC5wcC51YQ==</code></pre>
+        </li>
+        <li><strong>Start listening for commands</strong><br>
+            The client will periodically send system information and await commands to execute.</li>
+    </ol>
+
+    <h2>Security Features:</h2>
+    <ul>
+        <li><strong>URL encryption:</strong> WebSocket URL is encoded in Base64.</li>
+        <li><strong>Debugger detection:</strong> Ensures the client isn’t being run in a debugging environment using <code>sys.gettrace()</code>.</li>
+        <li><strong>Executable integrity:</strong> SHA‑256 hash of the client is checked against a remote API to ensure authenticity.</li>
+    </ul>
+
+    <h2>Data Sent:</h2>
+    <ul>
+        <li><code class="com-code">action: "pc_status"</code> - system status information</li>
+        <li><code class="com-code">pc_name, pc_hostname, pc_ip</code> - information about the local machine</li>
+        <li><code class="com-code">cpu_usage, ram_usage, uptime</code> - system resource usage</li>
+    </ul>
+
+    <h2>Command Result:</h2>
+    <pre class="container"><div>json<button class="container-button" onclick='copyToClipboard(`{
+    "action": "cmd_result",
+    "pc": "HOSTNAME",
+    "output": "stdout data",
+    "output_err": "stderr data"
+}`)'>Copy</button></div><code class="container-code">{
+    "action": "cmd_result",
+    "pc": "HOSTNAME",
+    "output": "stdout data",
+    "output_err": "stderr data"
+}</code></pre>
+
+    <h2>Full Startup Flow:</h2>
+    <ol>
+        <li>Fetch expected hash from the remote API</li>
+        <li>Check for debugging environment using <code>sys.gettrace()</code></li>
+        <li>Verify executable integrity via SHA‑256</li>
+        <li>Decrypt and establish WebSocket connection</li>
+        <li>Send system info periodically</li>
+        <li>Execute commands as received from the server</li>
+    </ol>
+
+    <p class="github-button" href="https://github.com/Project/websocket-rce" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
+  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+</svg>  View on GitHub</p>
+
+    <hr>
+    <p><em>Warning:</em> This program has been created for educational purposes only. It is not intended for malicious use. The author does not take responsibility for any damage, misuse, or illegal activities that may arise from its use. Use responsibly and comply with all applicable laws.</p>
+
+</body>
+</html>
+

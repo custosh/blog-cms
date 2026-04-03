@@ -1,0 +1,76 @@
+<div class="dashboard-page">
+  <h1 class="page-title">Dashboard</h1>
+
+  <!-- Quick Stats Cards -->
+  <div class="dashboard-page__cards">
+    <div class="dashboard-page__card">
+      <h3>Total Users</h3>
+      <p class="stat-number" id="stat-total-users">Failed</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Active Users</h3>
+      <p class="stat-number" id="stat-active-users">Failed</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>New Users (Today)</h3>
+      <p class="stat-number" id="stat-new-users">Failed</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Posts</h3>
+      <p class="stat-number" id="stat-posts">Failed</p>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="dashboard-page__charts">
+    <div class="dashboard-page__chart">
+      <h3>User Growth (Last 30 Days)</h3>
+      <div class="chart-container">
+        <canvas id="userGrowthChart"></canvas>
+      </div>
+    </div>
+    <div class="dashboard-page__chart">
+      <h3>Posts per Category</h3>
+      <div class="chart-container">
+        <canvas id="postsByCategoryChart"></canvas>
+      </div>
+    </div>
+    <div class="dashboard-page__chart">
+      <h3>Comment Activity Heatmap</h3>
+      <div class="chart-container">
+        <canvas id="activityHeatmapChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity (Roles: 5, 99) -->
+  <div class="dashboard-page__activity" data-role-required="5,99">
+    <h3>Recent Activity</h3>
+    <div class="activity-list" id="recent-activity-list">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- System Health (Roles: 99) -->
+  <div class="dashboard-page__system-health" data-role-required="99">
+    <h3>System Health</h3>
+    <div class="health-grid">
+      <div class="health-item">
+        <span class="health-label">Database Connection:</span>
+        <span class="health-value" id="db-status">Failed</span>
+      </div>
+      <div class="health-item">
+        <span class="health-label">API Response Time:</span>
+        <span class="health-value" id="api-response">Failed</span>
+      </div>
+      <div class="health-item">
+        <span class="health-label">Disk Usage:</span>
+        <span class="health-value" id="disk-usage">Failed</span>
+      </div>
+      <div class="health-item">
+        <span class="health-label">Memory:</span>
+        <span class="health-value" id="memory-usage">Failed</span>
+      </div>
+    </div>
+  </div>
+</div>

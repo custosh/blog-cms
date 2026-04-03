@@ -1,0 +1,355 @@
+/* Users page specific styles - global components in style_admin.css */
+
+.users-page {
+  padding: 8px;
+  position: relative;
+}
+
+#user-context-menu {
+  position: absolute !important;
+}
+
+/* === Filters === */
+.users-page__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  max-width: 1400px;
+}
+
+.users-page__filters input,
+.users-page__filters select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.users-page__filters button {
+  padding: 8px 14px;
+}
+
+/* === Table === */
+.users-page__table {
+  max-width: 1400px;
+  overflow-x: auto;
+}
+
+.users-page__table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.users-page__table button {
+  margin-right: 6px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.users-page__table .edit-btn {
+  background-color: var(--accent);
+  color: #0a0c10;
+}
+
+.users-page__table .ban-btn {
+  background-color: var(--danger);
+  color: #fff;
+}
+
+.users-page__table .unban-btn {
+  background-color: var(--success);
+  color: #0a0c10;
+}
+
+.users-page__table .delete-btn {
+  background-color: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.users-page__table button:hover { filter: brightness(1.05); }
+
+/* === Role & Status Badges === */
+.role-admin { background-color: rgba(79, 140, 255, 0.25); color: #cfe0ff; }
+.role-moderator { background-color: rgba(245, 158, 11, 0.25); color: #fde68a; }
+.role-user { background-color: rgba(148, 163, 184, 0.2); color: #cbd5f5; }
+.role-mod { background-color: rgba(245, 158, 11, 0.25); color: #fde68a; }
+.role-system { background-color: rgba(234, 179, 8, 0.25) !important; color: #fde68a !important; font-weight: bold; }
+
+.status-active { background-color: rgba(20, 184, 166, 0.25); color: #7ff2e8; border: none !important; }
+.status-disabled { background-color: rgba(107, 114, 128, 0.25); color: #d1d5db; }
+.status-banned { background-color: rgba(239, 68, 68, 0.25); color: #fecaca; }
+.status-muted { background-color: rgba(56, 189, 248, 0.2); color: #bae6fd; border: none !important; }
+.status-system { background-color: rgba(234, 179, 8, 0.25) !important; color: #fde68a !important; font-weight: bold; }
+
+/* === Modal === */
+.users-page__modal {
+  display: none;
+  position: fixed;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  background: rgba(4, 8, 16, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.users-page__modal .modal-content {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  width: 420px;
+  max-width: 90%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text);
+}
+
+.users-page__modal-close {
+  position: absolute;
+  top: 10px; 
+  right: 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.users-page__modal form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.users-page__modal form input,
+.users-page__modal form select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.users-page__modal form button {
+  padding: 8px 12px;
+}
+
+/* === User Profile Modal === */
+.profile-header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--accent);
+  background: rgba(20, 255, 179, 0.12);
+  border: 1px solid rgba(20, 255, 179, 0.3);
+}
+
+.profile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.profile-sub {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-email {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.profile-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.profile-stat {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.profile-stat .stat-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.profile-stat .stat-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profile-details {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.detail-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.profile-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.profile-tabs .tab-btn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.profile-tabs .tab-btn.active {
+  background: rgba(20, 255, 179, 0.12);
+  border-color: rgba(20, 255, 179, 0.4);
+  color: var(--accent);
+}
+
+.tab-content {
+  margin-top: 12px;
+  min-height: 160px;
+}
+
+.profile-list-item {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.profile-item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-item-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.profile-item-link {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.profile-item-link:hover {
+  color: var(--accent);
+}
+
+.profile-item-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.profile-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-transform: capitalize;
+}
+
+.pill-published {
+  background: rgba(20, 255, 179, 0.15);
+  color: var(--accent);
+  border-color: rgba(20, 255, 179, 0.35);
+}
+
+.pill-draft {
+  background: rgba(234, 179, 8, 0.18);
+  color: #fde68a;
+  border-color: rgba(234, 179, 8, 0.35);
+}
+
+.pill-archived {
+  background: rgba(100, 116, 139, 0.25);
+  color: #cbd5f5;
+  border-color: rgba(100, 116, 139, 0.4);
+}
+
+.profile-empty {
+  text-align: center;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+}

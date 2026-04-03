@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Main</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f8f8f8;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    header {
+      background-color: #1f1f1f;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .sitename {
+      cursor: default;
+      font-family: "Untitled1", sans-serif;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .sitename.charC {
+      display: inline;
+      font-size: 1.8rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      color: #f0f0f0;
+      text-decoration: none;
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background-color: #333333;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        gap: 15px;
+        background-color: #1f1f1f;
+        position: absolute;
+        top: 60px;
+        right: 40px;
+        padding: 20px;
+        display: none;
+        border-radius: 8px;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+        color: #fff;
+        font-size: 24px;
+        cursor: pointer;
+      }
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 2 translated translated translated */
+      gap: 30px;
+      margin-top: 30px;
+      justify-items: center;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      overflow: hidden;
+      pointer-events: auto; /* translated translated translated translated translated translated translated */
+    }
+
+    .modal-content {
+      max-height: 90vh;
+      overflow-y: auto;
+      width: 95%;
+      max-width: 1000px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .project-grid {
+        grid-template-columns: 1fr; /* 1 translated translated translated translated translated translated */
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    .card-header {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .card-body p {
+      font-size: 14px;
+      color: #555;
+      margin: 4px 0;
+    }
+
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="sitename"><div class="sitename charC">C</div>ustosh</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav>
+      <ul id="nav-list">
+        <li><a href="#" data-page="secret">Main</a></li>
+        <li><a href="#" data-page="projects">Projects</a></li>
+        <li><a href="#" data-page="about">About Me</a></li>
+        <li><a href="#" data-page="contacts">Contacts</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content" style="padding: 40px;">
+    <h2>Welcome!</h2>
+    <p> </p>
+    <p>This is the main page content.</p>
+  </main>
+  <script src="{{ url_for('static', filename='intro.js') }}"></script>
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-list').classList.toggle('show');
+    }
+
+    const contentMap = {
+      main: `
+        <h2>Welcome!</h2>
+        <p> </p>
+        <p>This is the main page content.</p>
+      `,
+      projects: `
+        <h2>Projects</h2>
+        <div class="project-grid">
+          <div class="card">
+            <img src="https://placehold.co/400x250" alt="Project Image">
+            <div class="card-header">This Site</div>
+            <div class="card-body">
+              <p><strong>Created:</strong> 2025-04-17</p>
+              <p><strong>Version:</strong> none</p>
+              <p><strong>Last Update:</strong> 2025-04-20</p>
+            </div>
+          </div>
+        
+        <div class="card" onclick="openModal('admin-panel.html')">
+          <img src="https://placehold.co/400x250" alt="Project Image">
+          <div class="card-header">RCE Virus - Admin Panel</div>
+          <div class="card-body">
+            <p><strong>Created:</strong> 2025-04-09</p>
+            <p><strong>Version:</strong> 1.0.0</p>
+            <p><strong>Last Update:</strong> 2025-04-20</p>
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal('client-info.html')">
+          <img src="https://placehold.co/400x250" alt="Project Image">
+          <div class="card-header">RCE Virus - Client</div>
+          <div class="card-body">
+            <p><strong>Created:</strong> 2025-04-09</p>
+            <p><strong>Version:</strong> 1.0.0</p>
+            <p><strong>Last Update:</strong> 2025-04-12</p>
+          </div>
+        </div>
+        </div>
+      `,
+      about: `
+        <h2>About Me</h2>
+        <p> </p>
+        <p>This section is all about who I am.</p>
+      `,
+      contacts: `
+        <h2>Contacts</h2>
+        <p> </p>
+        <!-- <p>translated translated:</p> -->
+        <ul>
+          <li>Email: <a href="mailto:redacted@example.com">redacted@example.com</a></li>
+          <li>Telegram: <a href="https://t.me/Project" target="_blank">@Project</a></li>
+          <li>GitHub: <a href="https://github.com/Project" target="_blank">github.com/Project</a></li>
+        </ul>
+      `,
+      secret: `
+        <h2>???</h2>
+        <p>translated translated translated translated. translated 😏</p>
+        <p>translated translated translated translated... translated translated? translated translated Alt+F4</p>
+        <span id="menu" style="display: none;">you got scammed! Ha-ha 😈</span>
+        <p>translated translated translated: <code>linear-gradient(46deg, rgb(98, 208, 142), rgb(243, 190, 106)), linear-gradient(263deg, rgb(235, 133, 229), rgb(139, 184, 200)), linear-gradient(218deg, rgb(73, 202, 178), rgb(187, 155, 128)), linear-gradient(21deg, rgb(238, 147, 62), rgb(224, 158, 228)), linear-gradient(286deg, rgb(88, 217, 137), rgb(240, 180, 142)), linear-gradient(50deg, rgb(211, 153, 190), rgb(143, 226, 236)), linear-gradient(42deg, rgb(230, 175, 253), rgb(233, 198, 74)), linear-gradient(312deg, rgb(232, 169, 218), rgb(90, 214, 134)), linear-gradient(209deg, rgb(253, 139, 149), rgb(94, 220, 145)), linear-gradient(149deg, rgb(131, 247, 159), rgb(225, 159, 77))</code></p>
+      `
+    };
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(event) {
+        event.preventDefault();
+        const page = this.getAttribute('data-page');
+        if (page === "secret") {
+          console.log("%ctranslated translated translated translated translated translated translated translated?", "color: lime; font-size: 16px;");
+          console.log("%cZroj wt nfr nj cghj,eq phj,bnb ojcm p j,'rnjv d zrjuj id wt menu(translated, translated translated translated)", "color: lime; font-size: 16px;");
+        }
+        const content = contentMap[page] || '<p>Page not found.</p>';
+        document.getElementById('content').innerHTML = content;
+
+        // Close menu on mobile if open
+        document.getElementById('nav-list').classList.remove('show');
+      });
+    });
+
+    function openModal(page) {
+      fetch(page)
+        .then(response => response.text())
+        .then(html => {
+          const modal = document.getElementById('modal');
+          const modalContent = modal.querySelector('.modal-content');
+
+          // translated translated Shadow DOM
+          if (modalContent.shadowRoot) {
+            modalContent.shadowRoot.innerHTML = '';  // translated translated translated
+          } else {
+            modalContent.attachShadow({mode: 'open'});  // translated translated Shadow DOM
+          }
+
+          // translated translated translated
+          modalContent.shadowRoot.innerHTML = html;
+
+          // translated translated translated translated translated translated
+          const scripts = modalContent.shadowRoot.querySelectorAll('script');
+          scripts.forEach(script => {
+            const newScript = document.createElement('script');
+            newScript.textContent = script.textContent;
+            modalContent.shadowRoot.appendChild(newScript);
+          });
+
+          modal.style.display = 'flex';
+          document.body.classList.add('modal-open');
+        })
+        .catch(err => {
+          console.error('Failed to load modal content:', err);
+        });
+    }
+
+    function closeModal(e) {
+      const modal = document.getElementById('modal');
+      modal.style.display = 'none';
+      document.body.classList.remove('modal-open');
+      
+      // translated Shadow DOM translated translated
+      const modalContent = modal.querySelector('.modal-content');
+      if (modalContent.shadowRoot) {
+        modalContent.shadowRoot.innerHTML = '';  // translated translated
+      }
+    }
+
+    function copyToClipboard() {
+      const code = document.getElementById('terminal').textContent;
+      navigator.clipboard.writeText(code);
+    }
+  </script>
+
+
+  <!-- Modal Overlay -->
+
+  <div id="modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <!-- translated translated translated translated translated -->
+    </div>
+  </div>
+
+  <!-- Template for Admin Panel Modal -->
+
+  <template id="adminPanelTemplate">
+    <div id="modal" class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-content" onclick="event.stopPropagation()"></div>
+    </div>
+  </template>
+</body>
+</html>
+
+

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>404 Not Found</title>
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --primary: #00ffc3;
+      --dim: #1b1e22;
+      --highlight: #14ffb3;
+      --glow: rgba(0, 255, 195, 0.2);
+      --font: 'Share Tech Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--primary);
+      position: relative;
+      min-height: 100vh;
+      padding-bottom: 180px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      background: rgba(10, 12, 16, 0.7);
+      backdrop-filter: blur(3px);
+      border-bottom: 1px solid var(--dim);
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      color: var(--highlight);
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      background-color: transparent;
+      border: 1px solid var(--highlight);
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--highlight);
+      color: #000;
+      box-shadow: 0 0 5px var(--highlight);
+      transform: translateY(-1px);
+    }
+
+    .auth-btn {
+      background-color: var(--primary);
+      color: #000;
+      font-weight: bold;
+    }
+
+    .auth-btn:hover {
+      background-color: white;
+      color: #000;
+    }
+
+    main {
+      margin-top: 40px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .intro h2 {
+      font-size: 1.4rem;
+      color: var(--highlight);
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      font-size: 1rem;
+      color: #89ffe3;
+    }
+
+    .pulse {
+      animation: pulseGlow 1.5s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { color: var(--highlight); }
+      to   { color: white; }
+    }
+
+    .posts .post {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--dim);
+      box-shadow: 0 0 10px var(--glow);
+      padding: 20px;
+      margin-bottom: 30px;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .posts .post:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 20px var(--highlight);
+    }
+
+    .posts h3 {
+      color: var(--highlight);
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: #0a0c10;
+      border-top: 1px solid var(--dim);
+      padding: 30px 20px;
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      color: var(--primary);
+    }
+
+    footer .footer-container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    footer h4 {
+      color: var(--highlight);
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    footer ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 16px;
+    }
+
+    footer li {
+      margin-bottom: 6px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--highlight);
+    }
+
+    footer .copyright {
+      text-align: center;
+      font-size: 0.85rem;
+      margin-top: 20px;
+      color: #86ffe2;
+    }
+    footer .footer-container ul {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-left: 0;
+      margin-bottom: 16px;
+    }
+
+    footer .footer-container li {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    footer .footer-container li a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer .footer-container li a:hover {
+      color: var(--highlight);
+    }
+
+    @media (max-width: 600px) {
+      footer .footer-container ul {
+        justify-content: center;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container intro">
+    <h2 class="pulse" id="error-title">404 – I Think Time Is Broken</h2>
+    <p id="error-info">The page you're looking for doesn't exist or has mysteriously vanished into the void.</p>
+    <p style="opacity: 0.2;" id="note"><strong>// dev note:</strong> This page exists in another timeline.<br>P.S. yes, I know. This is embarrassing.</p>
+    <p> </p>
+    <p class="returning-text pulse" id="text">Returning you to the correct timeline...</p>
+    <a href="/" class="nav-btn" style="display: none;" id="button">Back to correct Timeline</a>
+  </div>
+  <script id="script">
+    const text = document.getElementById("text");
+    const button = document.getElementById("button");
+    const error = document.getElementById("error-info");
+    const title = document.getElementById("error-title");
+    const note = document.getElementById("note");
+    const script = document.currentScript;
+    const action1 = () => text.textContent = "Returning you to the correct timeline.";
+    const action2 = () => text.textContent = "Returning you to the correct timeline..";
+    const action3 = () => text.textContent = "Returning you to the correct timeline...";
+    const finish = () => {
+      button.style.display = "flex";
+      text.remove();
+      button.textContent = "Back to Home";
+      error.textContent = "The page you're looking for doesn't exist or has been moved.";
+      note.remove()
+      title.textContent = "404 - Page Not Found";
+    };
+
+    function runAlternatingActions(actions, durationMs, intervalMs, onComplete) {
+      let elapsed = 0;
+      let index = 0;
+
+      const timer = setInterval(() => {
+        actions[index % actions.length](); // translated translated translated translated
+        index++;
+        elapsed += intervalMs;
+
+        if (elapsed >= durationMs) {
+          clearInterval(timer);
+          onComplete(); // translated translated translated
+        }
+      }, intervalMs);
+    }
+
+    runAlternatingActions(
+      [action1, action2, action3], // translated translated
+      5000,                        // translated 5 translated
+      500,                         // translated 0.5 translated
+      finish                      // translated translated
+    );
+
+    script.remove();
+  </script>
+</body>
+</html>

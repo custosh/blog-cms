@@ -1,0 +1,109 @@
+/* Dashboard-specific styles only - global components in style_admin.css */
+
+/* === CHARTS SECTION === */
+.dashboard-page__charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--grid-gap);
+    max-width: 1400px;
+}
+
+.dashboard-page__chart {
+    padding: var(--card-padding);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.dashboard-page__chart h3 {
+    margin: 0 0 16px 0;
+    font-size: 1.1rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.dashboard-page__chart canvas {
+    display: block !important;
+    max-height: 300px;
+    height: 300px !important;
+    width: 100% !important;
+    background: transparent !important;
+}
+
+/* Wrapper for canvas to ensure proper sizing */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.chart-container canvas {
+    display: block !important;
+    height: 300px !important;
+    width: 100% !important;
+}
+
+/* === RECENT ACTIVITY === */
+.dashboard-page__activity {
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 1400px;
+}
+
+.dashboard-page__activity h3 {
+    margin: 0 0 16px 0;
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+/* === SYSTEM HEALTH === */
+.dashboard-page__system-health {
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 1400px;
+}
+
+.dashboard-page__system-health h3 {
+    margin: 0 0 16px 0;
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+/* === TABLE === */
+.dashboard-page__table {
+    padding: 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.dashboard-page__table h3 {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .dashboard-page__charts {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-page__cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-page__cards {
+        grid-template-columns: 1fr;
+    }
+}

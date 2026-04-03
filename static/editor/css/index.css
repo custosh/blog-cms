@@ -1,0 +1,44 @@
+:root {
+  --accent: #00ffcc;
+  --accent-soft: #00ffcc33;
+  --accent-dark: #00ddb3;
+
+  --bg-dark: #0a0a0a;
+  --bg-light: #111;
+  --bg-textarea: #1a1a1a;
+
+  --text-light: #eee;
+  --text-mid: #ccc;
+  --text-muted: #777;
+
+  --font-family: 'Share Tech Mono', monospace;
+
+  --radius: 6px;
+  --padding: 20px;
+  --max-width: 80%;
+}
+
+.editor-container {
+  max-width: 800px;
+  margin: 20px auto;
+  font-family: sans-serif;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.toolbar button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.editor {
+  border: 1px solid #ccc;
+  min-height: 200px;
+  padding: 10px;
+  font-size: 16px;
+  line-height: 1.4;
+}

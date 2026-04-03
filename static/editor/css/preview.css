@@ -1,0 +1,70 @@
+:root {
+  --accent: #00ffcc;
+  --accent-soft: #00ffcc33;
+  --accent-dark: #00ddb3;
+
+  --bg-dark: #0a0a0a;
+  --bg-light: #111;
+  --bg-textarea: #1a1a1a;
+
+  --text-light: #eee;
+  --text-mid: #ccc;
+  --text-muted: #777;
+
+  --font-family: 'Share Tech Mono', monospace;
+
+  --radius: 6px;
+  --padding: 20px;
+  --max-width: 80%;
+}
+
+#pageContainer *{
+  position: relative;
+}
+
+.loading{
+  position: absolute !important;
+  height: 100vh;
+  width: 100vw;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  background-color: rgba(255, 255, 255, 0.01); /* optional */
+  backdrop-filter: blur(5px);
+  z-index: 9999;
+}
+
+.loadingText {
+  font-family: var(--font-family);
+  font-size: 5rem;
+}
+
+#dot1 {
+  animation: blink1 2s infinite;
+}
+
+@keyframes blink1 {
+  0%, 25%   { opacity: 0; }
+  35%, 60%  { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+
+#dot2 {
+  animation: blink2 2s infinite;
+}
+
+@keyframes blink2 {
+  0%, 35% { opacity: 0; }
+  50%, 70% { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+#dot3 {
+  animation: blink3 2s infinite;
+}
+
+@keyframes blink3 {
+  0%, 45% { opacity: 0; }
+  65%, 80% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}

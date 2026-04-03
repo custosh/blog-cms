@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket + Flask Admin Panel</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #000000;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        .info-container {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .com-code {
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+        .com-pre {
+            background-color: #eee;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 30px 0;
+        }
+
+        .container {
+            background-color: #1e1e2f;
+            border-radius: 8px;
+            border: 1px solid #3a3a55;
+            overflow: auto;
+            padding: 0;
+            margin: 20px auto;
+            width: 100%;
+            max-width: 900px;
+            font-family: Consolas, monospace;
+            color: #e6e6f0;
+            box-sizing: border-box;
+        }
+
+        .container > div:first-child {
+            background-color: #2a2a40;
+            color: #a0a0b2;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: bold;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            transform: scaleY(1);
+        }
+
+        .container-button {
+            background-color: #3d3d5c;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            display: inline;
+            margin-left: 90%;
+            transform: scaleY(1);
+        }
+
+        .container-button:hover {
+            background-color: #5a5a7a;
+        }
+
+        .container-code {
+            display: block;
+            white-space: pre;
+            padding: 16px;
+            font-size: 14px;
+            color: #e6e6f0;
+            background-color: transparent;
+        }
+
+        /* New GitHub button style */
+        .github-button {
+            background-color: #24292f;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .github-button:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Project: <strong>WebSocket Remote Commands Execution App - Admin Panel</strong></h1>
+
+    <p>This project is a <strong>web server application</strong> designed to monitor and control connected computers using WebSocket, with a <strong>Flask-based admin interface</strong>. It allows real-time status tracking and command execution on connected clients.</p>
+
+    <h2>Key Features:</h2>
+    <ul>
+        <li><strong>Login Authentication</strong><br>
+            Simple login system with hardcoded credentials. Only authorized users can access the dashboard.</li>
+        <li><strong>WebSocket Client Connections</strong><br>
+            Computers connect to the server via WebSocket and send system information such as CPU usage, RAM, network status, and more.</li>
+        <li><strong>PC Monitoring Dashboard</strong><br>
+            All connected PCs are listed in a dashboard with their real-time system stats and online/offline status.</li>
+        <li><strong>Command Execution via API</strong><br>
+            Admins can send shell/system commands to selected PCs. Results are returned asynchronously through WebSocket.</li>
+        <li><strong>MySQL Integration</strong><br>
+            All system info is stored and updated in a MySQL database, allowing persistent monitoring and offline tracking.</li>
+        <li><strong>Online Status Management</strong><br>
+            The server marks clients as offline if they haven’t sent updates within a specified time window.</li>
+        <li><strong>Security Layer</strong><br>
+            Custom login page, isolated admin access, and a hidden logic trick to protect against unauthorized login attempts (e.g., misleading error on incorrect password format).</li>
+    </ul>
+
+    <h2>Technologies Used:</h2>
+    <ul>
+        <li><strong>Python</strong> as the main backend language</li>
+        <li><strong>Flask</strong> for web server and UI</li>
+        <li><strong>WebSocket</strong> (via <code class="com-code">websockets</code> library) for real-time communication</li>
+        <li><strong>MySQL</strong> for data storage</li>
+        <li><strong>Asyncio</strong> and <strong>Threading</strong> for concurrent WebSocket + Flask execution</li>
+    </ul>
+
+    <h2>How to Use:</h2>
+    <ol>
+        <li><strong>Install dependencies</strong>:
+            <pre class="container"><div>cmd<button class="container-button" onclick="copyToClipboard('pip install flask websockets mysql-connector-python')"><svg class="copy-icon" fill="none" height="16" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M7 5C7 3.343 8.343 2 10 2h9c1.657 0 3 1.343 3 3v9c0 1.657-1.343 3-3 3h-2v2c0 1.657-1.343 3-3 3H5c-1.657 0-3-1.343-3-3V10c0-1.657 1.343-3 3-3h2V5zM9 7h5c1.657 0 3 1.343 3 3v5h2c.552 0 1-.448 1-1V5c0-.553-.448-1-1-1h-9c-.553 0-1 .447-1 1v2zM5 9c-.553 0-1 .447-1 1v9c0 .552.447 1 1 1h9c.552 0 1-.448 1-1v-9c0-.553-.448-1-1-1H5z" fill="currentColor"/></svg>  Copy</button></div><code class="container-code">pip install flask websockets mysql-connector-python</code></pre>
+        </li>
+        <li><strong>Configure MySQL database</strong><br>
+            A table is automatically created at runtime if it doesn't exist.
+        </li>
+        <li><strong>Run the server</strong>:
+            <pre class="container"><div>cmd<button class="container-button" onclick="copyToClipboard('python websocket.py')"><svg class="copy-icon" fill="none" height="16" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M7 5C7 3.343 8.343 2 10 2h9c1.657 0 3 1.343 3 3v9c0 1.657-1.343 3-3 3h-2v2c0 1.657-1.343 3-3 3H5c-1.657 0-3-1.343-3-3V10c0-1.657 1.343-3 3-3h2V5zM9 7h5c1.657 0 3 1.343 3 3v5h2c.552 0 1-.448 1-1V5c0-.553-.448-1-1-1h-9c-.553 0-1 .447-1 1v2zM5 9c-.553 0-1 .447-1 1v9c0 .552.447 1 1 1h9c.552 0 1-.448 1-1v-9c0-.553-.448-1-1-1H5z" fill="currentColor"/></svg>  Copy</button></div><code class="container-code">python websocket.py</code></pre>
+            Flask UI will run on: <code class="com-code">http://localhost:8889</code><br>
+            WebSocket server will listen on: <code class="com-code">ws://localhost:8888</code>
+        </li>
+        <li><strong>Log in to the dashboard</strong> using the hardcoded credentials (see code for details).</li>
+        <li><strong>Connect clients</strong> via WebSocket. Once connected, they will appear in the dashboard.</li>
+        <li><strong>Send commands</strong> through the interface and receive responses in real time.</li>
+    </ol>
+
+    <h2>Future Improvements:</h2>
+    <ul>
+        <li>Token-based authentication or encrypted login</li>
+        <li>Live charts and extended hardware metrics (temperature, storage)</li>
+        <li>Scaling to support many simultaneous client connections</li>
+    </ul>
+
+    <!-- GitHub Section -->
+    <h2>Get the Source Code</h2>
+    <p>You can find the source code for this project on GitHub. Feel free to clone, contribute, or raise issues if you encounter any bugs.</p>
+    <a href="https://github.com/Project/websocket-rce" class="github-button" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
+  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+</svg>   View on GitHub</a>
+
+    <hr>
+    <p><em>Warning: </em>This program has been created for educational purposes only. It is not intended for malicious use. The author does not take responsibility for any damage, misuse, or illegal activities that may arise from the use of this program. Use it responsibly and ensure compliance with all applicable laws and regulations.</p>
+
+    <script>
+        // translated translated translated translated translated translated
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text)
+                .catch(function(err) {
+                    console.error('Could not copy text: ', err);
+                });
+        }
+    </script>
+</body>
+</html>
+
+

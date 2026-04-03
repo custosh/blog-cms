@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_login.css') }}?v=2.0.0">
+    <script>
+        async function loginUser(event) {
+            event.preventDefault();
+
+            const username = document.querySelector('input[name="username"]').value.trim();
+            const password = document.querySelector('input[name="password"]').value.trim();
+            const errorBox = document.querySelector('.error');
+            const submitButton = document.querySelector('button[type="submit"]');
+            
+            errorBox.textContent = "";
+
+            // Client-side validation
+            if (!username || !password) {
+                errorBox.textContent = 'translated translated, translated translated translated';
+                return;
+            }
+
+            // Disable button during request
+            submitButton.disabled = true;
+            submitButton.textContent = 'translated...';
+
+            try {
+                const apiUrl = window.api || 'http://localhost:8000';
+                const response = await fetch(`${apiUrl}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    }),
+                    credentials: 'include'  // Important for cookies
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    errorBox.textContent = data.detail || 'translated translated translated translated';
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'translated';
+                    return;
+                }
+
+                if (data.access_token) {
+                    localStorage.setItem('access_token', data.access_token);
+                }
+                
+                window.location.href = '/admin';
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                errorBox.textContent = 'translated translated translated translated translated';
+                submitButton.disabled = false;
+                submitButton.textContent = 'translated';
+            }
+        }
+    </script>
+</head>
+<body class="login-page">
+    <div class="login-box">
+        <h2>translated</h2>
+        <form onsubmit="loginUser(event)">
+            <input type="text" name="username" placeholder="translated’translated translated" required>
+            <input type="password" name="password" placeholder="translated" required>
+            <button type="submit">translated</button>
+        </form>
+        <div class="error"></div>
+    </div>
+</body>
+</html>
+
+

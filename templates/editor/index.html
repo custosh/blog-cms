@@ -1,0 +1,37 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>placeholder.dev</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/main_page.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/post_template.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='editor/css/index.css') }}">
+</head>
+<body>
+  <div class="editor-container">
+    <div class="toolbar">
+      <button onclick="format('custom', 'posts-title')">posts-title</button>
+      <button onclick="format('custom', 'pulse')">pulse</button>
+      <button onclick="format('custom', 'center')">center</button>
+      <button onclick="format('custom', 'post-card')">post-card</button>
+      <button onclick="format('custom', 'post-header')">post-header</button>
+      <button onclick="format('custom', 'read-more')">read-more</button>
+      <button onclick="format('custom', 'hero')">hero</button>
+      <button onclick="format('custom', 'intro')">intro</button>
+      <button onclick="format('custom', 'categories')">categories</button>
+      <button onclick="format('custom', 'nav-btn')">nav-btn</button>
+      <button onclick="format('custom', 'auth-btn')">auth-btn</button>
+    </div>
+    <div id="editor" contenteditable="true" class="editor">
+      translated translated translated...
+    </div>
+  </div>
+  <script>
+    window.api = {{ api | tojson }};
+    console.log(window.api);
+  </script>
+  <script src="{{ url_for('static', filename='editor/js/index.js') }}"></script>
+</body>
+</html>
+

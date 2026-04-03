@@ -1,0 +1,885 @@
+<div class="settings-page">
+  <h1 class="page-title">Settings</h1>
+  <p class="page-subtitle">Configure system preferences and security</p>
+
+  <!-- Settings Categories Grid -->
+  <div class="settings-categories">
+    <div class="settings-category-card" data-modal="site-settings-modal">
+      <div class="category-icon">🌐</div>
+      <h3>Site Configuration</h3>
+      <p>Basic site settings, branding, and API configuration</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+
+    <div class="settings-category-card" data-modal="email-settings-modal">
+      <div class="category-icon">📧</div>
+      <h3>Email Settings</h3>
+      <p>SMTP configuration and email notifications</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+
+    <div class="settings-category-card" data-modal="moderation-settings-modal">
+      <div class="category-icon">🛡️</div>
+      <h3>Content Moderation</h3>
+      <p>Auto-moderation, spam filters, and blacklists</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+
+    <div class="settings-category-card" data-modal="security-settings-modal">
+      <div class="category-icon">🔒</div>
+      <h3>Security</h3>
+      <p>Password policies, 2FA, and access control</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+
+    <div class="settings-category-card" data-modal="notifications-settings-modal">
+      <div class="category-icon">🔔</div>
+      <h3>Notifications</h3>
+      <p>Configure system and user notifications</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+
+    <div class="settings-category-card" data-modal="api-settings-modal">
+      <div class="category-icon">🔌</div>
+      <h3>API & Integrations</h3>
+      <p>API keys, webhooks, and third-party integrations</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+
+    <div class="settings-category-card" data-modal="backup-settings-modal">
+      <div class="category-icon">💾</div>
+      <h3>Backup & Restore</h3>
+      <p>Automated backups and data restoration</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+
+    <div class="settings-category-card" data-modal="advanced-settings-modal">
+      <div class="category-icon">⚙️</div>
+      <h3>Advanced</h3>
+      <p>Debug mode, logging, caching, and performance</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+
+    <div class="settings-category-card" data-modal="appearance-settings-modal">
+      <div class="category-icon">🎨</div>
+      <h3>Appearance</h3>
+      <p>Theme customization, colors, and layout</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+
+    <div class="settings-category-card" data-modal="seo-settings-modal">
+      <div class="category-icon">📈</div>
+      <h3>SEO & Analytics</h3>
+      <p>Search engine optimization and tracking</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+
+    <div class="settings-category-card" data-modal="storage-settings-modal">
+      <div class="category-icon">📦</div>
+      <h3>Storage & Media</h3>
+      <p>File uploads, CDN, and media management</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+
+    <div class="settings-category-card" data-modal="localization-settings-modal">
+      <div class="category-icon">🌍</div>
+      <h3>Localization</h3>
+      <p>Language, timezone, and regional settings</p>
+      <button class="btn btn-secondary">Configure</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site Settings Modal -->
+<div class="modal" id="site-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Site Configuration</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Site Name</label>
+          <input type="text" id="site-name" placeholder="example.com" />
+        </div>
+        <div class="form-group">
+          <label>Site Tagline</label>
+          <input type="text" id="site-tagline" placeholder="Developer Blog & Portfolio" />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="site-description" rows="3" placeholder="A blog about web development, programming tutorials, and tech insights"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Site Logo</label>
+          <div class="input-with-button">
+            <input type="text" id="site-logo" placeholder="Logo URL" />
+            <button class="btn btn-small" id="upload-logo-btn">Upload</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Favicon</label>
+          <div class="input-with-button">
+            <input type="text" id="site-favicon" placeholder="Favicon URL" />
+            <button class="btn btn-small" id="upload-favicon-btn">Upload</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Theme</label>
+          <select id="site-theme">
+            <option value="dark" selected>Dark Mode</option>
+            <option value="light">Light Mode</option>
+            <option value="auto">Auto (System)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Primary Color</label>
+          <input type="color" id="primary-color" value="#14ffb3" />
+        </div>
+        <div class="form-group">
+          <label>API Base URL</label>
+          <input type="text" id="api-url" placeholder="http://localhost:8000" />
+        </div>
+        <div class="form-group">
+          <label>Site URL</label>
+          <input type="text" id="site-url" placeholder="https://example.com" />
+        </div>
+        <div class="form-group">
+          <label>Contact Email</label>
+          <input type="email" id="contact-email" placeholder="redacted@example.com" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="save-site-settings">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Email Settings Modal -->
+<div class="modal" id="email-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Email Configuration</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Email Provider</label>
+          <select id="email-provider">
+            <option value="smtp">SMTP</option>
+            <option value="sendgrid">SendGrid</option>
+            <option value="mailgun">Mailgun</option>
+            <option value="ses">Amazon SES</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>SMTP Server</label>
+          <input type="text" id="smtp-server" placeholder="smtp.example.com" />
+        </div>
+        <div class="form-group">
+          <label>SMTP Port</label>
+          <input type="number" id="smtp-port" placeholder="587" />
+        </div>
+        <div class="form-group">
+          <label>From Email</label>
+          <input type="email" id="from-email" placeholder="redacted@example.com" />
+        </div>
+        <div class="form-group">
+          <label>From Name</label>
+          <input type="text" id="from-name" placeholder="example.com" />
+        </div>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="smtp-username" placeholder="redacted@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="smtp-password" placeholder="••••••••••••" />
+        </div>
+        <div class="form-group">
+          <label>Use TLS/SSL</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="smtp-tls" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Enable Email Notifications</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="enable-notifications" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-secondary" id="test-email-btn">Test Connection</button>
+      <button class="btn btn-primary" id="save-email-settings">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Moderation Settings Modal -->
+<div class="modal" id="moderation-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Content Moderation</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Enable Auto-moderation</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="auto-moderation" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Spam Filter Level</label>
+          <select id="spam-filter">
+            <option value="off">Off</option>
+            <option value="low">Low - Allow most content</option>
+            <option value="medium" selected>Medium - Balanced</option>
+            <option value="high">High - Strict filtering</option>
+            <option value="paranoid">Paranoid - Maximum filtering</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Profanity Filter</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="profanity-filter" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Keyword Blacklist</label>
+          <div class="tags-container" id="keywords-list">
+            <span class="tag">spam <button class="tag-remove">&times;</button></span>
+            <span class="tag">offensive <button class="tag-remove">&times;</button></span>
+            <span class="tag">scam <button class="tag-remove">&times;</button></span>
+          </div>
+          <div class="input-with-button">
+            <input type="text" id="new-keyword" placeholder="Add keyword...">
+            <button class="btn btn-small" id="add-keyword-btn">+ Add</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Auto-delete Threshold</label>
+          <input type="number" id="report-threshold" value="3" min="1" max="10" />
+          <small class="form-hint">Number of reports before auto-deletion</small>
+        </div>
+        <div class="form-group">
+          <label>Comment Approval Required</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="comment-approval">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Link Scanning</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="link-scanning" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="save-moderation-settings">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Security Settings Modal -->
+<div class="modal" id="security-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Security Configuration</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-section-label">Password Policy</label>
+        </div>
+        <div class="form-group indented">
+          <label>Minimum Length</label>
+          <input type="number" id="password-min-length" value="12" min="8" max="32" />
+        </div>
+        <div class="form-group indented">
+          <label>Require Uppercase</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="password-uppercase" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group indented">
+          <label>Require Numbers</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="password-numbers" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group indented">
+          <label>Require Special Characters</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="password-special" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Session Timeout (minutes)</label>
+          <input type="number" id="session-timeout" value="30" min="5" max="480" />
+        </div>
+        <div class="form-group">
+          <label>Two-Factor Authentication</label>
+          <select id="twofa-enforcement">
+            <option value="optional" selected>Optional for all users</option>
+            <option value="required">Required for all users</option>
+            <option value="admins-only">Required for admins only</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Admin IP Whitelist</label>
+          <div class="tags-container" id="ip-whitelist">
+            <span class="tag">192.168.1.0/24 <button class="tag-remove">&times;</button></span>
+            <span class="tag">10.0.0.0/8 <button class="tag-remove">&times;</button></span>
+          </div>
+          <div class="input-with-button">
+            <input type="text" id="new-ip" placeholder="Add IP range...">
+            <button class="btn btn-small" id="add-ip-btn">+ Add</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-section-label">Rate Limiting</label>
+        </div>
+        <div class="form-group indented">
+          <label>Login Attempts (per minute)</label>
+          <input type="number" id="rate-login" value="5" min="1" max="20" />
+        </div>
+        <div class="form-group indented">
+          <label>API Requests (per minute)</label>
+          <input type="number" id="rate-api" value="100" min="10" max="1000" />
+        </div>
+        <div class="form-group">
+          <label>CAPTCHA on Login</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="captcha-login">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="save-security-settings">Save Security Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Notifications Settings Modal -->
+<div class="modal" id="notifications-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Notification Settings</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-section-label">User Notifications</label>
+        </div>
+        <div class="form-group indented">
+          <label>New Comment on Post</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notify-comment" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group indented">
+          <label>New Follower</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notify-follower" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group indented">
+          <label>Post Mentions</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notify-mention" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="form-section-label">Admin Notifications</label>
+        </div>
+        <div class="form-group indented">
+          <label>New User Registration</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notify-registration" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group indented">
+          <label>New Report Submitted</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notify-report" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group indented">
+          <label>System Errors</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notify-errors" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Notification Email</label>
+          <input type="email" id="notification-email" placeholder="redacted@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Digest Frequency</label>
+          <select id="digest-frequency">
+            <option value="realtime">Real-time</option>
+            <option value="hourly">Hourly</option>
+            <option value="daily" selected>Daily</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="save-notifications-settings">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- API Settings Modal -->
+<div class="modal" id="api-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>API & Integrations</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>API Enabled</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="api-enabled" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>API Key</label>
+          <div class="input-with-button">
+            <input type="text" id="api-key" readonly value="sk_live_xxxxxxxxxxxxx" />
+            <button class="btn btn-small" id="regenerate-api-key">Regenerate</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Webhook URL</label>
+          <input type="text" id="webhook-url" placeholder="https://your-site.com/webhook" />
+        </div>
+        <div class="form-group">
+          <label>Webhook Events</label>
+          <div class="checkbox-list">
+            <label class="checkbox-label">
+              <input type="checkbox" name="webhook-event" value="user.created" checked>
+              <span>User Created</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="webhook-event" value="post.created" checked>
+              <span>Post Created</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="webhook-event" value="comment.created">
+              <span>Comment Created</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>CORS Origins (one per line)</label>
+          <textarea id="cors-origins" rows="4" placeholder="https://example.com&#10;https://app.example.com"></textarea>
+        </div>
+        <div class="form-group">
+          <label>GitHub Integration</label>
+          <input type="text" id="github-token" placeholder="GitHub Personal Access Token" />
+        </div>
+        <div class="form-group">
+          <label>Discord Webhook</label>
+          <input type="text" id="discord-webhook" placeholder="Discord Webhook URL" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="save-api-settings">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Backup Settings Modal -->
+<div class="modal" id="backup-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Backup & Restore</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="backup-info">
+        <div class="info-row">
+          <span class="info-label">Last Backup:</span>
+          <span class="info-value" id="last-backup-date">2024-02-11 14:32:00</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Backup Size:</span>
+          <span class="info-value" id="last-backup-size">2.3 GB</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Auto-backup:</span>
+          <span class="badge status-success">Enabled</span>
+        </div>
+      </div>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Auto Backup Enabled</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="auto-backup" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Backup Frequency</label>
+          <select id="backup-frequency">
+            <option value="hourly">Every Hour</option>
+            <option value="daily" selected>Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Backup Time</label>
+          <input type="time" id="backup-time" value="02:00" />
+        </div>
+        <div class="form-group">
+          <label>Retention Period (days)</label>
+          <input type="number" id="retention-days" value="30" min="1" max="365" />
+        </div>
+        <div class="form-group">
+          <label>Backup Location</label>
+          <select id="backup-location">
+            <option value="local" selected>Local Storage</option>
+            <option value="s3">Amazon S3</option>
+            <option value="gcs">Google Cloud Storage</option>
+            <option value="azure">Azure Blob Storage</option>
+          </select>
+        </div>
+      </div>
+
+      <h4 class="subsection-title">Recent Backups</h4>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Size</th>
+              <th>Type</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="backup-list-items">
+            <tr>
+              <td>2024-02-11 14:32</td>
+              <td>2.3 GB</td>
+              <td><span class="badge">Auto</span></td>
+              <td>
+                <button class="btn btn-small" data-backup-id="1">Download</button>
+                <button class="btn btn-small btn-danger" data-backup-id="1">Restore</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-secondary" id="create-backup-btn">Create Backup Now</button>
+      <button class="btn btn-primary" id="save-backup-settings">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Advanced Settings Modal -->
+<div class="modal" id="advanced-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Advanced Settings</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Enable Debug Mode</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="debug-mode">
+            <span class="toggle-slider"></span>
+          </label>
+          <small class="form-hint warning">Only enable in development environment</small>
+        </div>
+        <div class="form-group">
+          <label>Log Level</label>
+          <select id="log-level">
+            <option value="error">Error</option>
+            <option value="warning" selected>Warning</option>
+            <option value="info">Info</option>
+            <option value="debug">Debug</option>
+            <option value="trace">Trace</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Cache Enabled</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="cache-enabled" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Cache Duration (minutes)</label>
+          <input type="number" id="cache-duration" value="60" min="0" max="1440" />
+        </div>
+        <div class="form-group">
+          <label>Database Pool Size</label>
+          <input type="number" id="db-pool-size" value="10" min="1" max="100" />
+        </div>
+        <div class="form-group">
+          <label>Max Request Size (MB)</label>
+          <input type="number" id="max-request-size" value="10" min="1" max="100" />
+        </div>
+        <div class="form-group">
+          <label>Maintenance Mode</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="maintenance-mode">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Enable Compression</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="compression" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-danger" id="clear-cache-btn">Clear Cache</button>
+      <button class="btn btn-primary" id="save-advanced-settings">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Appearance Settings Modal -->
+<div class="modal" id="appearance-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Appearance</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Theme</label>
+          <select id="appearance-theme">
+            <option value="dark">Dark Mode</option>
+            <option value="light">Light Mode</option>
+            <option value="auto">Auto (System)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Accent Color</label>
+          <input type="color" id="appearance-accent" value="#14ffb3" />
+        </div>
+        <div class="form-group">
+          <label>Density</label>
+          <select id="appearance-density">
+            <option value="comfortable">Comfortable</option>
+            <option value="compact">Compact</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Font</label>
+          <select id="appearance-font">
+            <option value="default">Default</option>
+            <option value="sans">Sans</option>
+            <option value="serif">Serif</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Radius</label>
+          <input type="number" id="appearance-radius" value="10" min="0" max="24" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="save-appearance-settings">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEO & Analytics Modal -->
+<div class="modal" id="seo-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>SEO & Analytics</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Meta Title</label>
+          <input type="text" id="seo-title" placeholder="Site title for SEO" />
+        </div>
+        <div class="form-group">
+          <label>Meta Description</label>
+          <textarea id="seo-description" rows="3" placeholder="Short description for search results"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Keywords</label>
+          <textarea id="seo-keywords" rows="2" placeholder="comma,separated,keywords"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Robots Indexing</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="seo-robots" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Analytics ID</label>
+          <input type="text" id="analytics-id" placeholder="G-XXXXXXX" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="save-seo-settings">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Storage & Media Modal -->
+<div class="modal" id="storage-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Storage & Media</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Storage Provider</label>
+          <select id="storage-provider">
+            <option value="local">Local</option>
+            <option value="s3">Amazon S3</option>
+            <option value="gcs">Google Cloud Storage</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>CDN URL</label>
+          <input type="text" id="storage-cdn-url" placeholder="https://cdn.example.com" />
+        </div>
+        <div class="form-group">
+          <label>Max Upload Size (MB)</label>
+          <input type="number" id="upload-max-size" value="20" min="1" max="500" />
+        </div>
+        <div class="form-group">
+          <label>Allowed Types</label>
+          <textarea id="upload-allowed" rows="2" placeholder="jpg,png,gif,mp4"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Image Optimization</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="image-optimization" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="save-storage-settings">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Localization Modal -->
+<div class="modal" id="localization-settings-modal">
+  <div class="modal-content large">
+    <div class="modal-header">
+      <h3>Localization</h3>
+      <span class="modal-close">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Language</label>
+          <select id="locale-language">
+            <option value="en">English</option>
+            <option value="uk">Ukrainian</option>
+            <option value="de">German</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Timezone</label>
+          <select id="locale-timezone">
+            <option value="UTC">UTC</option>
+            <option value="Europe/Kyiv">Europe/Kyiv</option>
+            <option value="Europe/Warsaw">Europe/Warsaw</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date Format</label>
+          <select id="locale-date-format">
+            <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+            <option value="DD.MM.YYYY">DD.MM.YYYY</option>
+            <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Time Format</label>
+          <select id="locale-time-format">
+            <option value="24h">24-hour</option>
+            <option value="12h">12-hour</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Currency</label>
+          <select id="locale-currency">
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="UAH">UAH</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary modal-close">Cancel</button>
+      <button class="btn btn-primary" id="save-localization-settings">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>CMS Admin Panel - Project</title>
+    
+    <!-- Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link id="page-style" rel="stylesheet" href="">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_admin.css') }}?v=2.0.0">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="{{ api }}">
+    
+    <script>
+        // Global configuration
+        window.api = "{{ api }}";
+        window.appConfig = {
+            api: "{{ api }}",
+            version: "2.0.0",
+            environment: "{{ environment | default('production') }}"
+        };
+    </script>
+</head>
+<body>
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <div class="app">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-mark">P</div>
+                <div class="sidebar-title">
+                    <h1>Placeholder CMS</h1>
+                    <p>Content Management</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <ul role="menu">
+                    <li data-route="dashboard" class="active" role="menuitem">Dashboard</li>
+                    <li data-route="users" role="menuitem">Users</li>
+                    <li data-route="content" role="menuitem">Content</li>
+                    <li data-route="analytics" role="menuitem">Analytics</li>
+                    <li data-route="settings" role="menuitem">Settings</li>
+                    <li data-route="audit" role="menuitem">Audit Logs</li>
+                    <li data-route="admins" role="menuitem">Admin Management</li>
+                    <li data-route="requests" role="menuitem">User Requests</li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button id="logout-button" class="btn btn-danger" aria-label="Logout">Logout</button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <header class="main-header">
+                <div class="main-header__title">
+                    <span class="eyebrow">CMS</span>
+                    <h2 id="page-title">Dashboard</h2>
+                </div>
+                <div class="main-header__actions"></div>
+            </header>
+            
+            <section id="content-area" role="main" aria-live="polite">
+                <!-- Dynamic content loaded here -->
+            </section>
+        </div>
+    </div>
+
+    <!-- Core utilities - load first -->
+    <script src="/static/admin/js/utils.js?v=2.0.0"></script>
+    <!-- Router - load after utilities -->
+    <script src="/static/admin/js/router.js?v=2.0.0" type="module"></script>
+</body>
+</html>
+

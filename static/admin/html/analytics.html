@@ -1,0 +1,233 @@
+<main class="analytics-page">
+  <h1 class="page-title">Analytics Dashboard</h1>
+  <p class="page-subtitle">Track performance metrics and user behavior</p>
+
+  <!-- Traffic Stats Cards -->
+  <div class="dashboard-page__cards">
+    <div class="dashboard-page__card">
+      <h3>Total Views</h3>
+      <p class="stat-number" id="page-views">Failed</p>
+      <p class="stat-sub">Last 30 days <span class="stat-up"></span></p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Unique Visitors</h3>
+      <p class="stat-number" id="unique-visitors">Failed</p>
+      <p class="stat-sub">Last 30 days <span class="stat-up"></span></p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Avg. Session</h3>
+      <p class="stat-number">Failed</p>
+      <p class="stat-sub">Engagement time</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Bounce Rate</h3>
+      <p class="stat-number">Failed</p>
+      <p class="stat-sub"><span class="stat-down"></span></p>
+    </div>
+  </div>
+
+  <!-- Traffic Chart -->
+  <div class="chart-card">
+    <h3 class="card-title">Page Views (Last 30 days)</h3>
+    <div class="chart-wrapper">
+      <canvas id="trafficChart" aria-label="Traffic over time line chart" role="img"></canvas>
+    </div>
+  </div>
+
+  <!-- User Analytics -->
+  <h2 class="section-title">User Analytics</h2>
+  <div class="dashboard-page__cards">
+    <div class="dashboard-page__card">
+      <h3>Total Users</h3>
+      <p class="stat-number" id="total-users">Failed</p>
+      <p class="stat-sub"><span class="stat-up"></span></p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Active Users</h3>
+      <p class="stat-number" id="active-users">Failed</p>
+      <p class="stat-sub"><span class="stat-up"></span></p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>New Users</h3>
+      <p class="stat-number" id="new-users-week">Failed</p>
+      <p class="stat-sub">This week</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Churn Rate</h3>
+      <p class="stat-number" id="churn-rate">Failed</p>
+      <p class="stat-sub"><span class="stat-down"></span></p>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <h3 class="card-title">User Growth</h3>
+    <div class="chart-wrapper">
+      <canvas id="userGrowthChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Content Performance -->
+  <h2 class="section-title">Content Performance</h2>
+  
+  <div class="content-performance-grid">
+    <!-- Top Posts -->
+    <div class="table-card">
+      <h3 class="card-title">Top Posts by Views</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Views</th>
+              <th>Trend</th>
+            </tr>
+          </thead>
+          <tbody id="topPostsBody">
+            <!-- Data will be loaded here or 'nothing to show' -->
+            <tr>
+              <td colspan="3" style="text-align: center; color: #ff6b6b;">Failed to load data</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Most Commented -->
+    <div class="table-card">
+      <h3 class="card-title">Most Commented Posts</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Comments</th>
+              <th>Engagement</th>
+            </tr>
+          </thead>
+          <tbody id="mostCommentedBody">
+            <!-- Data will be loaded here or 'nothing to show' -->
+            <tr>
+              <td colspan="3" style="text-align: center; color: #ff6b6b;">Failed to load data</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Posts by Category Chart -->
+  <div class="chart-card">
+    <h3 class="card-title">Posts by Category</h3>
+    <div class="chart-wrapper">
+      <canvas id="postsByCategoryChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Traffic Sources -->
+  <h2 class="section-title">Traffic Sources</h2>
+  <div class="chart-card">
+    <h3 class="card-title">Source Distribution</h3>
+    <div class="traffic-sources-container">
+      <div class="donut-wrapper">
+        <canvas id="trafficDonut" aria-label="Traffic sources donut chart" role="img"></canvas>
+      </div>
+      <div class="traffic-sources-legend" id="trafficSourcesLegend">
+        <div class="legend-item">
+          <span class="legend-label">Failed to load</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reports -->
+  <h2 class="section-title">Generate Custom Report</h2>
+  <div class="custom-report-card">
+    <div class="filters">
+      <div class="filter-group">
+        <label>Date Range:</label>
+        <input type="date" id="report-date-from" placeholder="From">
+        <input type="date" id="report-date-to" placeholder="To">
+      </div>
+      <div class="filter-group">
+        <label>Metrics:</label>
+        <div class="metrics-checkboxes">
+          <label class="checkbox-label">
+            <input type="checkbox" id="metric-user-growth" checked>
+            <span>User Growth</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="metric-traffic" checked>
+            <span>Traffic</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="metric-content" checked>
+            <span>Content Performance</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="metric-comments" checked>
+            <span>Comments</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="report-actions">
+      <button class="btn btn-primary" id="generateReportBtn">
+        Generate Report
+      </button>
+      <button class="btn btn-secondary" id="downloadCsvBtn">
+        Download CSV
+      </button>
+    </div>
+  </div>
+
+  <!-- Export Settings Modal -->
+  <div class="modal" id="export-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Export Analytics Data</h3>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Export Format</label>
+          <select id="export-format" class="filter-select">
+            <option value="csv">CSV (Excel Compatible)</option>
+            <option value="json">JSON</option>
+            <option value="pdf">PDF Report</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date Range</label>
+          <select id="export-range" class="filter-select">
+            <option value="7d">Last 7 Days</option>
+            <option value="30d" selected>Last 30 Days</option>
+            <option value="90d">Last 90 Days</option>
+            <option value="custom">Custom Range</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Include Metrics</label>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label class="checkbox-label">
+              <input type="checkbox" checked> Traffic Data
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" checked> User Analytics
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" checked> Content Performance
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox"> Geographic Data
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close">Cancel</button>
+        <button class="btn btn-primary" id="export-confirm-btn">Export Data</button>
+      </div>
+    </div>
+  </div>
+
+</main>

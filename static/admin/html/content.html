@@ -1,0 +1,263 @@
+<div class="content-page">
+  <h1 class="page-title">Content Management</h1>
+
+  <!-- Statistics Cards -->
+  <div class="dashboard-page__cards">
+    <div class="dashboard-page__card">
+      <h3>Total Posts</h3>
+      <p class="stat-number" id="stat-total-posts">0</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Published</h3>
+      <p class="stat-number" id="stat-published-posts">0</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Drafts</h3>
+      <p class="stat-number" id="stat-draft-posts">0</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Categories</h3>
+      <p class="stat-number" id="stat-categories">0</p>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button class="btn btn-primary" id="addPostBtn">+ Add Post</button>
+    <input type="text" placeholder="🔍 Search title or author" class="search-input" id="searchInput">
+    <select id="statusFilter" class="filter-select">
+      <option value="">📌 All Statuses</option>
+      <option value="published">Published</option>
+      <option value="draft">Draft</option>
+      <option value="archived">Archived</option>
+    </select>
+    <select id="categoryFilter" class="filter-select">
+      <option value="">🏷️ All Categories</option>
+      <option value="News">News</option>
+      <option value="Articles">Articles</option>
+      <option value="Projects">Projects</option>
+      <option value="Tutorials">Tutorials</option>
+    </select>
+  </div>
+
+  <!-- Posts List -->
+  <h2 class="section-title">Posts</h2>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th><input type="checkbox" id="select-all-posts"></th>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Author</th>
+          <th>Category</th>
+          <th>Views</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="postsBody">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Categories Management -->
+  <h2 class="section-title">Categories</h2>
+  <div class="categories-section">
+    <button class="btn btn-secondary" id="addCategoryBtn">+ Create Category</button>
+    <div class="categories-list">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- Comments Management -->
+  <h2 class="section-title">Comments Management</h2>
+  <div class="filters">
+    <label><input type="checkbox" id="filter-reported"> Show reported comments</label>
+    <label><input type="checkbox" id="filter-hidden"> Show hidden comments</label>
+    <label><input type="checkbox" id="filter-deleted"> Show deleted comments</label>
+  </div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Post</th>
+          <th>Author</th>
+          <th>Content</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="commentsBody">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Post Editor Modal -->
+  <div class="modal" id="postEditorModal" style="display: none;">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3 id="postModalTitle">translated translated</h3>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button class="btn btn-small" id="togglePreviewBtn" title="Toggle Split View">👁️ Split View</button>
+          <span class="modal-close">&times;</span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="editor-meta-row">
+          <div class="form-group" style="flex: 2;">
+            <label>Title</label>
+            <input type="text" id="postTitle" placeholder="Enter post title">
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label>Slug (URL)</label>
+            <input type="text" id="postSlug" placeholder="Auto-generated">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" id="postDescription" placeholder="Brief description for SEO">
+        </div>
+        <div class="editor-meta-row">
+          <div class="form-group" style="flex: 1;">
+            <label>Category</label>
+            <select id="postCategory" class="filter-select">
+              <option value="Articles">Articles</option>
+              <option value="News">News</option>
+              <option value="Projects">Projects</option>
+              <option value="Tutorials">Tutorials</option>
+            </select>
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label>Status</label>
+            <select id="postStatus" class="filter-select">
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group editor-split-container">
+          <label>Content <span style="color: var(--muted); font-size: 0.85rem;">(Markdown supported)</span></label>
+          <div class="editor-toolbar">
+            <button class="editor-btn" data-action="bold" title="Bold"><strong>B</strong></button>
+            <button class="editor-btn" data-action="italic" title="Italic"><em>I</em></button>
+            <button class="editor-btn" data-action="underline" title="Underline"><u>U</u></button>
+            <button class="editor-btn" data-action="strike" title="Strikethrough"><s>S</s></button>
+            <div class="toolbar-separator"></div>
+            <button class="editor-btn" data-action="h1" title="Heading 1">H₁</button>
+            <button class="editor-btn" data-action="h2" title="Heading 2">H₂</button>
+            <button class="editor-btn" data-action="h3" title="Heading 3">H₃</button>
+            <div class="toolbar-separator"></div>
+            <button class="editor-btn" data-action="link" title="Link">🔗</button>
+            <button class="editor-btn" data-action="image" title="Image">🖼️</button>
+            <button class="editor-btn" data-action="code" title="Code">&lt;/&gt;</button>
+            <div class="toolbar-separator"></div>
+            <button class="editor-btn" data-action="quote" title="Blockquote">❝</button>
+            <button class="editor-btn" data-action="ul" title="Unordered List">≡</button>
+            <button class="editor-btn" data-action="ol" title="Ordered List">1.</button>
+            <div class="toolbar-separator"></div>
+            <button class="editor-btn" data-action="align-left" title="Align Left">⇤</button>
+            <button class="editor-btn" data-action="align-center" title="Align Center">⇌</button>
+            <button class="editor-btn" data-action="align-right" title="Align Right">⇥</button>
+            <div class="toolbar-separator"></div>
+            <button class="editor-btn" data-action="separator" title="Section Separator">―</button>
+            <button class="editor-btn" data-action="hero" title="Hero Block">⭐</button>
+            <button class="editor-btn" data-action="infobox" title="Info Box">ℹ️</button>
+            <button class="editor-btn" data-action="pulse" title="Pulse Animation">💫</button>
+          </div>
+          <div class="editor-content-wrapper">
+            <textarea id="postContent" rows="15" placeholder="Write your post content with Markdown..."></textarea>
+            <div id="livePreview" class="live-preview-pane" style="display: none;">
+              <div class="preview-content"></div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tags</label>
+          <div class="tags-container" id="tagsContainer">
+            <!-- Tags added dynamically -->
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="tagInput" placeholder="Add tag..." style="flex: 1;">
+            <button class="btn btn-small" id="addTagBtn">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="saveDraftBtn">Save as Draft</button>
+        <button class="btn" id="previewPostBtn">Preview</button>
+        <button class="btn btn-primary" id="publishPostBtn">Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Editor Modal -->
+  <div class="modal" id="categoryEditorModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="categoryModalTitle">Category Editor</h3>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Category Name</label>
+          <input type="text" id="categoryName" placeholder="Enter category name">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="categoryDescription" rows="3" placeholder="Category description..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="ModalManager.hide('categoryEditorModal')">Cancel</button>
+        <button class="btn btn-primary" id="saveCategoryBtn">Save Category</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transfer Post Modal -->
+  <div class="modal" id="transferPostModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Transfer Post</h3>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>New Author</label>
+          <select id="transferAuthor" class="filter-select">
+            <option value="">Keep current</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>New Category</label>
+          <select id="transferCategory" class="filter-select">
+            <option value="">Keep current</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="cancelTransferBtn">Cancel</button>
+        <button class="btn btn-primary" id="confirmTransferBtn">Transfer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview Modal with iframe -->
+  <div class="modal" id="previewModalIframe" style="display: none;">
+    <div class="modal-content modal-preview-iframe">
+      <div class="modal-header">
+        <h3>Post Preview</h3>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body" style="padding: 0; overflow: hidden;">
+        <iframe id="previewIframe" style="width: 100%; height: 600px; border: none; display: block;"></iframe>
+      </div>
+    </div>
+  </div>
+
+

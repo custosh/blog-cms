@@ -1,0 +1,40 @@
+/* Admins page specific styles - global components in style_admin.css */
+
+.admins-page {
+	position: relative;
+}
+
+#admin-context-menu {
+	position: absolute;
+}
+
+.table-container {
+	overflow-x: auto;
+}
+
+.admins-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.admins-table th,
+.admins-table td {
+	padding: 12px 14px;
+	text-align: left;
+	border-bottom: 1px solid var(--border);
+}
+
+.admins-table th {
+	font-weight: 600;
+	color: var(--muted);
+	background: rgba(255, 255, 255, 0.02);
+}
+
+.admins-table tbody tr:hover {
+    background: rgba(20, 255, 179, 0.08);
+}
+
+.create-role-section {
+	margin-top: 16px;
+	text-align: center;
+}

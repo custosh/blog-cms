@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>placeholder.dev</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/main_page.css') }}">
+</head>
+<body>
+  <header>
+    <div class="nav-bar container">
+      <h1 class="logo" style="font-weight: bold; cursor: pointer;" onclick="navigateToHome()">placeholder.dev</h1>
+      <nav>
+        <a href="/news" class="nav-btn">News</a>
+        <a href="/articles" class="nav-btn">Articles</a>
+        <a href="/projects" class="nav-btn">Projects</a>
+        <a href="/contacts" class="nav-btn">Contacts</a>
+        <a href="/about-me" class="nav-btn">About Me</a>
+        <a href="/auth" id="auth-btn" class="nav-btn auth-btn">Authorization</a>
+      </nav>
+    </div>
+    <div class="dev-version">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1rem" height="1rem" fill="white" viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10
+          10-4.48 10-10S17.52 2 12 2zm0 15h-1v-6h2v6h-1zm0-8h-1V7h2v2h-1z"/>
+      </svg>
+      <p> This site is still in development</p>
+
+    </div>
+  </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>placeholder.dev</h1>
+        <p>Contacts</p>
+      </section>
+
+      <section class="contact-info">
+        <h2 class="posts-title pulse">Contacts</h2>
+        <p>If you would like to get in touch with me, feel free to reach out via the following methods:</p>
+
+        <ul>
+          <li><strong>Email:</strong> <a class="pulse" href="mailto:redacted@example.com">redacted@example.com</a></li>
+          <li><strong>GitHub:</strong> <a class="pulse" href="https://github.com/Project" target="_blank">Project</a></li>
+          <li><strong>Twitter:</strong> <a class="pulse" href="https://twitter.com/ProjectX" target="_blank">@ProjectX</a></li>
+          <li><strong>Telegram:</strong> <a class="pulse" href="https://t.me/Project" target="_blank">@Project</a></li>
+        </ul>
+
+        <p>I'm open to collaborations, feedback, and new opportunities!</p>
+      </section>
+    </main>
+
+  <footer>
+    <div class="footer-container">
+      <ul>
+        <li class="footer-links">
+          <a href="/terms">Terms of Use</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/data-security">Security Policy</a>
+        </li>
+      </ul>
+      <div class="copyright">
+        &copy; 2025 placeholder.dev
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.api = {{ api | tojson }};
+    console.log(window.api);
+  </script>
+  <script src="{{ url_for('static', filename='main/template.js') }}"></script>
+</body>
+</html>
+
+

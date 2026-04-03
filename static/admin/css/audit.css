@@ -1,0 +1,54 @@
+
+.audit-page {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 1400px;
+}
+
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	max-width: 1400px;
+}
+
+.filters .filter-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 180px;
+}
+
+.filters label {
+	font-size: 0.75rem;
+	color: var(--muted);
+}
+
+.summary-grid {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	max-width: 1400px;
+}
+
+
+.summary-card {
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.summary-card .stat-title {
+	font-size: 0.75rem;
+	color: var(--muted);
+}
+
+.summary-card .stat-number {
+	font-size: 1.4rem;
+	font-weight: 700;
+	margin-top: 4px;
+}

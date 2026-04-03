@@ -1,0 +1,17 @@
+{
+  "api_link": "http://localhost:8000",
+  "admin_settings": {
+    "site": {
+      "name": "",
+      "tagline": "",
+      "description": "",
+      "logo": "",
+      "favicon": "",
+      "theme": "dark",
+      "primaryColor": "#6787ab",
+      "apiUrl": "",
+      "siteUrl": "",
+      "contactEmail": ""
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auth - Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/auth/index.css') }}">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="tabs">
+      <button id="tab-login" class="tab active">Login</button>
+      <button id="tab-register" class="tab">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="form-login" class="form visible">
+      <h2>Welcome back</h2>
+      <div class="input-group">
+        <input id="login-username" type="text" placeholder="Username or Email" />
+      </div>
+      <div class="input-group">
+        <input id="login-password" type="password" placeholder="Password" />
+      </div>
+      <button id="btn-login">Sign In</button>
+      <p id="login-error" class="error"></p>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="form-register" class="form">
+      <h2>Create account</h2>
+      <div class="input-group">
+        <input id="reg-username" type="text" placeholder="Username" />
+      </div>
+      <div class="input-group">
+        <input id="reg-email" type="email" placeholder="Email" />
+      </div>
+      <div class="input-group">
+        <input id="reg-password" type="password" placeholder="Password" />
+      </div>
+      <button id="btn-register">Sign Up</button>
+      <p id="register-error" class="error"></p>
+    </div>
+
+    <!-- EMAIL VERIFICATION -->
+    <div id="email-verification" class="form hidden">
+      <h2>Email Verification</h2>
+      <p>Enter the 6-digit code we sent to your email.</p>
+      <div class="code-inputs">
+        <input type="text" maxlength="1" />
+        <input type="text" maxlength="1" />
+        <input type="text" maxlength="1" />
+        <input type="text" maxlength="1" />
+        <input type="text" maxlength="1" />
+        <input type="text" maxlength="1" />
+      </div>
+      <button id="btn-verify">Verify</button>
+      <button id="btn-resend" class="resend-code">Resend code</button>
+      <p id="verify-error" class="error"></p>
+    </div>
+  </div>
+  <script>
+    window.api = {{ api | tojson }};
+    console.log(window.api);
+  </script>
+  <script src="{{ url_for('static', filename='main/auth/index.js') }}"></script>
+</body>
+</html>
+

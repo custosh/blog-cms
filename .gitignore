@@ -1,0 +1,11 @@
+__pycache__/
+.env
+blog.sublime-project
+blog.sublime-workspace
+Blog.zip
+db.dump
+dump.sql
+mail.html
+postgre.txt
+stats.py
+icons.svg

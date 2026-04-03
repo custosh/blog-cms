@@ -1,0 +1,242 @@
+<div class="users-page">
+  <h1 class="page-title">Users Management</h1>
+
+  <!-- Statistics Cards -->
+  <div class="dashboard-page__cards">
+    <div class="dashboard-page__card">
+      <h3>Total Users</h3>
+      <p class="stat-number" id="card-total">Failed</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Active</h3>
+      <p class="stat-number" id="card-active">Failed</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Banned</h3>
+      <p class="stat-number" id="card-banned">Failed</p>
+    </div>
+    <div class="dashboard-page__card">
+      <h3>Moderators</h3>
+      <p class="stat-number" id="card-moderators">Failed</p>
+    </div>
+  </div>
+
+  <!-- Filters Panel -->
+  <div class="filters">
+    <div class="filter-group">
+      <label>Search</label>
+      <input type="text" id="users-search" placeholder="🔍 Search by username or email" class="search-input">
+    </div>
+    <div class="filter-group">
+      <label>Date Range</label>
+      <input type="date" id="filter-date-from">
+      <input type="date" id="filter-date-to">
+    </div>
+    <div class="filter-group">
+      <label>Status</label>
+      <select id="filter-status" class="filter-select">
+        <option value="">All Status</option>
+        <option value="active">Active</option>
+        <option value="disabled">Disabled</option>
+        <option value="banned">Banned</option>
+        <option value="muted">Muted</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Role</label>
+      <select id="filter-role" class="filter-select">
+        <option value="">All Roles</option>
+        <option value="0">User</option>
+        <option value="1">Active User</option>
+        <option value="2">Content Manager</option>
+        <option value="3">Editor</option>
+        <option value="4">Moderator</option>
+        <option value="5">Administrator</option>
+        <option value="98">API User</option>
+        <option value="99">Super Admin</option>
+      </select>
+    </div>
+    <button id="apply-filters-btn" class="btn btn-primary">Apply Filters</button>
+  </div>
+
+  <!-- User List Table -->
+  <h2 class="section-title">Users List</h2>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th><input type="checkbox" id="select-all"></th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Role</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="users-tbody">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <button id="prev-page" class="btn">← Previous</button>
+    <span id="page-info">Page 1 of 10</span>
+    <button id="next-page" class="btn">Next →</button>
+  </div>
+
+  <!-- Bans & Mutes Management Section -->
+  <div class="restrictions-section">
+    <h2 class="section-title">Active Restrictions</h2>
+    <div class="restrictions-grid">
+      <!-- Active Bans -->
+      <div class="restrictions-card">
+        <h3>Active Bans</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Reason</th>
+                <th>Expires</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bans-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Active Mutes -->
+      <div class="restrictions-card">
+        <h3>Active Mutes</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Duration</th>
+                <th>Expires</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="mutes-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Context Menu -->
+  <div class="context-menu" id="user-context-menu" style="display: none;">
+    <div class="context-menu-item" data-action="view-profile">View Profile</div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item" data-action="ban">Ban User</div>
+    <div class="context-menu-item" data-action="unban">Unban User</div>
+    <div class="context-menu-item" data-action="mute">Mute User</div>
+    <div class="context-menu-item" data-action="unmute">Unmute User</div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item" data-action="reset-password">Reset Password</div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item danger" data-action="delete">Delete User</div>
+  </div>
+
+  <!-- User Profile Modal -->
+  <div class="modal" id="user-profile-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>User Profile</h3>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="profile-header">
+          <div class="profile-avatar" id="profile-avatar">U</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="profile-name">-</div>
+            <div class="profile-sub">
+              <span class="badge" id="profile-status-badge">-</span>
+              <span class="badge" id="profile-role-badge">-</span>
+            </div>
+            <div class="profile-email" id="profile-email">-</div>
+          </div>
+          <div class="profile-actions" id="profile-actions"></div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <span class="stat-value" id="profile-posts-count">0</span>
+            <span class="stat-label">Posts</span>
+          </div>
+          <div class="profile-stat">
+            <span class="stat-value" id="profile-comments-count">0</span>
+            <span class="stat-label">Comments</span>
+          </div>
+          <div class="profile-stat">
+            <span class="stat-value" id="profile-last-activity">-</span>
+            <span class="stat-label">Last Activity</span>
+          </div>
+        </div>
+
+        <div class="profile-details">
+          <div class="detail-item">
+            <span class="detail-label">ID</span>
+            <span class="detail-value" id="profile-id">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Created</span>
+            <span class="detail-value" id="profile-created">-</span>
+          </div>
+        </div>
+
+        <div class="profile-tabs">
+          <button class="tab-btn active" data-tab="posts">Posts</button>
+          <button class="tab-btn" data-tab="comments">Comments</button>
+          <button class="tab-btn" data-tab="logs">Activity Logs</button>
+        </div>
+        <div class="tab-content" id="tab-content">
+          <!-- Dynamically loaded -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="close-profile-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mute User Modal -->
+  <div class="modal" id="mute-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Mute User</h3>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Duration</label>
+          <select id="mute-duration" class="filter-select">
+            <option value="1h">1 Hour</option>
+            <option value="24h">24 Hours</option>
+            <option value="7d">7 Days</option>
+            <option value="30d">30 Days</option>
+            <option value="permanent">Permanent</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Reason</label>
+          <textarea id="mute-reason" rows="4" placeholder="Enter reason for muting..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="close-mute-btn">Cancel</button>
+        <button class="btn btn-primary" id="save-mute-btn">Mute User</button>
+      </div>
+    </div>
+  </div>
+
+</div>

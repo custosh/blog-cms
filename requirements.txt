@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+flask
+flask-cors
+gunicorn==21.2.0
+requests
+python-jose[cryptography]
+python-dotenv
+pydantic
+bcrypt
+psycopg2-binary
+bleach
+tinycss2
+faker
+colorama
+markdown2
+email-validator

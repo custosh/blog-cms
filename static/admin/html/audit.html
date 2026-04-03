@@ -1,0 +1,156 @@
+<div class="audit-page">
+  <h1 class="page-title">Audit Logs</h1>
+
+  <!-- Filters Panel -->
+  <div class="filters">
+    <div class="filter-group">
+      <label>User</label>
+      <input type="text" id="filter-user" placeholder="Search user" />
+    </div>
+    <div class="filter-group">
+      <label>Action</label>
+      <select id="filter-action">
+        <option value="">All actions</option>
+        <option value="create">Create</option>
+        <option value="update">Update</option>
+        <option value="delete">Delete</option>
+        <option value="ban">Ban</option>
+        <option value="mute">Mute</option>
+        <option value="login">Login</option>
+        <option value="logout">Logout</option>
+        <option value="moderation">Moderation</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Resource Type</label>
+      <select id="filter-resource">
+        <option value="">All resources</option>
+        <option value="post">Post</option>
+        <option value="comment">Comment</option>
+        <option value="user">User</option>
+        <option value="category">Category</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>IP Address</label>
+      <input type="text" id="filter-ip" placeholder="192.168.1.1" />
+    </div>
+    <div class="filter-group">
+      <label>Date Range</label>
+      <input type="date" id="filter-date-from" />
+      <input type="date" id="filter-date-to" />
+    </div>
+    <button class="btn btn-primary" id="apply-filters">Apply</button>
+    <button class="btn btn-secondary" id="clear-filters">Clear</button>
+  </div>
+
+  <!-- Security Events Summary -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="stat-title">Failed Logins (24h)</div>
+      <div class="stat-number" id="failed-logins">Failed</div>
+    </div>
+    <div class="summary-card">
+      <div class="stat-title">Permission Denials</div>
+      <div class="stat-number" id="permission-denials">Failed</div>
+    </div>
+    <div class="summary-card">
+      <div class="stat-title">Suspicious Events</div>
+      <div class="stat-number warning" id="suspicious-events">Failed</div>
+    </div>
+    <div class="summary-card">
+      <div class="stat-title">Total Events (Today)</div>
+      <div class="stat-number" id="total-events">Failed</div>
+    </div>
+  </div>
+
+  <!-- Security Events List -->
+  <div class="security-events">
+    <h2 class="section-title">Recent Security Events</h2>
+    <div class="table-container">
+      <table id="security-events-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Event</th>
+            <th>User</th>
+            <th>IP Address</th>
+            <th>Timestamp</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="security-events-tbody">
+          <!-- Populated by JS -->
+            <tr>
+              <td colspan="7" style="text-align: center; color: #ff6b6b;">Failed to load data</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Audit Log Table -->
+  <h2 class="section-title">Activity Log</h2>
+  <div class="table-container">
+    <table id="audit-table">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>User</th>
+          <th>Action</th>
+          <th>Resource</th>
+          <th>Details</th>
+          <th>IP Address</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="audit-tbody">
+        <!-- Populated by JS -->
+            <tr>
+              <td colspan="7" style="text-align: center; color: #ff6b6b;">Failed to load data</td>
+            </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <button class="btn" id="first-page">First</button>
+    <button class="btn" id="prev-page">← Previous</button>
+    <span id="page-info">Page 1 of 25</span>
+    <button class="btn" id="next-page">Next →</button>
+    <button class="btn" id="last-page">Last</button>
+    <select id="page-size" class="filter-select">
+      <option value="20">20 per page</option>
+      <option value="50" selected>50 per page</option>
+      <option value="100">100 per page</option>
+    </select>
+  </div>
+
+  <!-- Export Options -->
+  <div class="export-section">
+    <h3>Export Logs</h3>
+    <button class="btn btn-secondary" id="export-csv">Export to CSV</button>
+    <button class="btn btn-secondary" id="export-json">Export to JSON</button>
+    <button class="btn btn-secondary" id="export-pdf">Export to PDF</button>
+  </div>
+
+  <!-- Log Details Modal -->
+  <div class="modal" id="log-details-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Log Entry Details</h3>
+        <span class="modal-close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="log-details" id="log-details-content">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="close-log-details">Close</button>
+      </div>
+    </div>
+  </div>
+
+</div>
